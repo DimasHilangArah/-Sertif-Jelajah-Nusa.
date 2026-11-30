@@ -5,6 +5,7 @@
   --orange-soft: rgba(247, 147, 30, 0.9);
   --peach: #fcd2a3;
   --brown: #9c6012;
+  --gold: #ffc83d;
 
   /* --- Brand: hijau --- */
   --green: #12372a;
@@ -46,7 +47,7 @@
 
   /* --- Layout --- */
   --arc-about: clamp(60px, 7vw, 110px);
-  --bar-max: 1400px;
+  --bar-max: 1300px;
   --about-max: 1500px;
 }
 
@@ -289,7 +290,7 @@ body {
 
   display: flex;
   align-items: center;
-  width: 100%;
+  width: 90%;
   max-width: var(--bar-max);
   padding: 14px 20px;
 
@@ -438,19 +439,19 @@ body {
 }
 
 .collage-1 {
-  height: 280px;
+  height: 260px;
   transform: skewY(-6deg);
 }
 
 .collage-2 {
-  height: 290px;
+  height: 230px;
   margin-top: 20px;
   transform: perspective(900px) rotateY(-12deg) rotateZ(-2deg);
 }
 
 .collage-3 {
   grid-column: 1 / -1;
-  height: 280px;
+  height: 210px;
   transform: perspective(1000px) rotateY(-10deg) rotateZ(0deg);
 }
 
@@ -537,22 +538,31 @@ body {
   position: relative;
   z-index: 2;
   margin-top: calc(var(--arc) * -1);
+}
+
+.dest-showcase {
+  position: relative;
   min-height: 100vh;
   padding: 100px 6vw;
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: transparent;
   color: var(--white);
 }
 
+.dest-explorer {
+  padding: 80px 0;
+  background: var(--krem);
+  color: var(--ink);
+}
+
 .dest-bg,
-.destinations::before {
+.dest-showcase::before {
   -webkit-mask: var(--arc-mask);
   mask: var(--arc-mask);
 }
 
-.destinations::before {
+.dest-showcase::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -593,11 +603,21 @@ body {
 }
 
 .dest-heading {
-  color: var(--orange);
-  font-size: 0.9rem;
+  position: absolute;
+  top: 110px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  text-align: center;
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  font-size: 3rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  font-weight: 800;
 }
 
 .dest-title {
@@ -631,11 +651,10 @@ body {
   --card-h: 300px;
   --gap: 16px;
   --visible: 4;
+  --shown: min(var(--visible), var(--count, 99));
 
   position: relative;
-  width: calc(
-    var(--visible) * var(--card-w) + (var(--visible) - 1) * var(--gap)
-  );
+  width: calc(var(--shown) * var(--card-w) + (var(--shown) - 1) * var(--gap));
   max-width: 100%;
   height: var(--card-h);
   overflow: hidden;
@@ -668,6 +687,16 @@ body {
     border-color var(--dur);
 }
 
+.dest-card.is-starred {
+  border: 2px solid var(--gold);
+}
+
+.dest-card.is-starred .dest-card-name {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+}
+
 .dest-card:hover,
 .dest-card:focus-visible {
   border-color: var(--orange-soft);
@@ -691,6 +720,17 @@ body {
   height: 100%;
   object-fit: cover;
   transition: scale 0.4s ease;
+}
+
+.dest-card-star {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 1.1rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 }
 
 .dest-card:hover img {
@@ -740,14 +780,14 @@ body {
 .dest-nav {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 14px;
+  justify-content: center;
+  gap: 20px;
   margin-top: 18px;
 }
 
 .dest-arrow {
-  width: 40px;
-  height: 40px;
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -779,9 +819,418 @@ body {
 }
 
 .dest-page {
-  min-width: 48px;
+  min-width: 64px;
   text-align: center;
+  font-size: 1.1rem;
+}
+
+/* ===== EXPLORER ===== */
+.dest-explorer-title {
+  margin-bottom: 1.5rem;
+  color: 90deg var();
+  font-weight: 700;
+}
+
+.dest-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.dest-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dest-filter {
+  padding: 8px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink-3);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--dur),
+    border-color var(--dur),
+    color var(--dur);
+}
+
+.dest-filter:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.dest-filter.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+
+.dest-tools .form-control {
+  max-width: 320px;
+  padding: 10px 20px;
+  border-radius: 999px;
+}
+
+/* ===== KARTU GRID ===== */
+.dest-item {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition:
+    translate var(--dur) ease,
+    box-shadow var(--dur) ease;
+}
+
+.dest-item:hover {
+  translate: 0 -6px;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.dest-item-img {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.dest-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.4s ease;
+}
+
+.dest-item:hover .dest-item-img img {
+  scale: 1.06;
+}
+
+.dest-item-star {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 1.1rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.dest-item .card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.dest-item-name {
+  margin: 0 0 4px;
+  color: var(--green);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.dest-item.is-starred {
+  border: 5px solid var(--gold);
+}
+
+.dest-item.is-starred .dest-item-name {
+  color: var(--gold-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+}
+
+.dest-item-loc {
+  margin-bottom: 8px;
+  color: var(--gray-500);
+  font-size: 0.8rem;
+}
+
+.dest-item-loc i {
+  margin-right: 4px;
+  color: var(--orange);
+}
+
+.dest-item-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  overflow: hidden;
+  margin-bottom: 16px;
+  color: var(--gray-600);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.dest-item .btn {
+  margin-top: auto;
+}
+
+/* ===== MODAL DETAIL ===== */
+#destModal .modal-content {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-xl);
+}
+
+.dest-modal-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (max-width: 575px) {
+  .dest-tools .form-control {
+    max-width: 100%;
+  }
+  .dest-item .card-body {
+    padding: 12px;
+  }
+  .dest-item-desc {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
+
+.dest-group + .dest-group {
+  margin-top: 56px;
+}
+
+.dest-group-title {
+  margin-bottom: 20px;
+  color: var(--green);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.dest-group-title i {
+  margin-right: 8px;
+  color: var(--gold);
+}
+
+.dest-toggle {
+  display: block;
+  margin: 28px auto 0;
+  padding: 10px 28px;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--green);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--dur),
+    color var(--dur);
+}
+
+.dest-toggle:hover,
+.dest-toggle:focus-visible {
+  background: var(--green);
+  color: var(--white);
+}
+
+@keyframes dest-pop {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dest-anim {
+  animation: dest-pop 0.5s ease both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* ===== PACKAGES ===== */
+.packages {
+  padding: 100px 0;
+  background: var(--green);
+  color: var(--white);
+}
+
+.packages-head {
+  max-width: 640px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.packages-label {
+  color: var(--orange);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.packages-title {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.packages-desc {
+  margin: 0;
+  opacity: 0.85;
+  line-height: 1.8;
+}
+
+/* ===== KARTU TIKET (vertikal) ===== */
+.ticket {
+  --paper: #fff7e8; /* krem kertas tiket */
+  --stub: 170px; /* tinggi bagian sobek (barcode + tombol) */
+  --notch: 13px; /* jari-jari lekukan di garis sobek */
+  --y: calc(100% - var(--stub) + 1.5px); /* posisi garis sobek dari atas */
+
+  max-width: 380px;
+  margin-inline: auto;
+  /* drop-shadow dipakai (bukan box-shadow) supaya bayangan ikut
+     mengikuti bentuk tiket yang sudah di-mask */
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.3));
+  transition:
+    translate var(--dur) ease,
+    filter var(--dur) ease;
+}
+
+.ticket:hover {
+  translate: 0 -8px;
+  filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.4));
+}
+
+.ticket-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--ink-2);
+
+  /* Dua lubang setengah lingkaran di kiri dan kanan garis sobek.
+     Dua layer penuh digabung dengan intersect, jadi kedua lubang
+     tetap terpotong dan tidak ada garis sambungan di tengah. */
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 var(--y), #0000 98%, #000),
+    radial-gradient(circle var(--notch) at 100% var(--y), #0000 98%, #000);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle var(--notch) at 0 var(--y), #0000 98%, #000),
+    radial-gradient(circle var(--notch) at 100% var(--y), #0000 98%, #000);
+  mask-composite: intersect;
+}
+
+/* --- Foto --- */
+.ticket-photo {
+  aspect-ratio: 16 / 10;
+  margin: 12px 12px 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.ticket-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.4s ease;
+}
+
+.ticket:hover .ticket-photo img {
+  scale: 1.06;
+}
+
+/* --- Info utama --- */
+.ticket-main {
+  flex: 1;
+  padding: 16px 20px 18px;
+}
+
+.ticket-dest {
+  margin: 0 0 4px;
+  color: var(--gray-500);
+  font-size: 0.8rem;
+}
+
+.ticket-dest i {
+  margin-right: 4px;
+  color: var(--orange);
+}
+
+.ticket-name {
+  margin: 0 0 4px;
+  color: var(--green);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.ticket-highlight {
+  margin: 0 0 16px;
+  color: var(--gray-600);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.ticket-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ticket-label {
+  display: block;
+  color: var(--gray-500);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ticket-value {
+  display: block;
+  color: var(--green);
   font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ticket-price {
+  display: block;
+  color: var(--orange-dark);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* --- Stub: bagian sobek --- */
+.ticket-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: var(--stub);
+  box-sizing: border-box;
+  padding: 16px 20px 18px;
+  border-top: 3px dotted rgba(18, 55, 42, 0.35);
+}
+
+.ticket-barcode {
+  width: 100%;
+  height: 44px;
+  fill: var(--ink);
+}
+
+.ticket-code {
+  color: var(--gray-500);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+}
+
+.ticket-stub .btn {
+  margin-top: auto;
 }
 
 /* ===== RESPONSIVE ===== */
@@ -808,23 +1257,85 @@ body {
   }
 }
 
+@media (min-width: 1200px) {
+  .dest-panel {
+    position: static; /* supaya nav bisa nempel ke section, bukan ke panel */
+  }
+
+  .dest-cards {
+    position: absolute;
+    right: 40px;
+    bottom: 40px;
+    z-index: 2;
+  }
+
+  .dest-nav {
+    position: absolute;
+    left: 50%;
+    bottom: 48px; /* jarak dari bawah section, ubah sesuai selera */
+    z-index: 2;
+    margin-top: 0;
+    transform: translateX(-50%);
+  }
+}
+
 @media (max-width: 991px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch !important;
+    padding: 110px 0 calc(var(--arc-about) + 40px);
+  }
+  .hero .container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
   .hero-bar {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 16px;
-    padding: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+    width: calc(100% - 48px);
+    margin: 0 auto;
+    min-width: 0;
+    padding: 12px;
   }
   .search-field,
   .search-field:first-child {
-    padding: 8px;
+    min-width: 0;
+    padding: 12px 8px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
+  }
+  .search-field:nth-child(n + 3) {
+    border-bottom: 0;
+  }
+  .search-field > i {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  .search-field > div {
+    min-width: 0;
+  }
+  .field-label,
+  .field-value {
+    white-space: normal;
+  }
+  .field-label {
+    font-size: clamp(0.95rem, 2vw, 1.125rem);
+    line-height: 1.3;
   }
   .btn-search {
     grid-column: 1 / -1;
     justify-content: center;
     margin-left: 0;
+    margin-top: 12px;
   }
 }
 
@@ -839,6 +1350,12 @@ body {
 @media (max-width: 575px) {
   .hero-bar {
     grid-template-columns: 1fr;
+  }
+  .search-field:nth-child(n + 3) {
+    border-bottom: 1px solid var(--line);
+  }
+  .search-field:nth-child(4) {
+    border-bottom: 0;
   }
   .collage-1 {
     height: 180px;

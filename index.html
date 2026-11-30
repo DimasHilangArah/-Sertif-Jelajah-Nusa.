@@ -71,18 +71,16 @@
               <a class="nav-link" href="#tentang">Tentang Kami</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#destinasi">Destinasi</a>
+              <a class="nav-link" href="#destinations">Destinasi</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#paket">Paket</a>
+              <a class="nav-link" href="#packages">Paket</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="#kontak">Kontak</a>
             </li>
           </ul>
-          <a href="#packages" class="btn btn-orange ms-auto"
-            >Langsung Booking</a
-          >
+          <a href="#packages" class="btn btn-orange ms-auto">Langsung Booking</a>
         </div>
       </div>
     </nav>
@@ -158,7 +156,7 @@
           </div>
         </div>
 
-        <a href="#paket" class="btn-search">
+        <a href="#packages" class="btn-search">
           Cari <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         </a>
       </div>
@@ -236,182 +234,189 @@
     </section>
 
     <!-- ===== DESTINATIONS ===== -->
-    <section id="destinasi" class="destinations">
-      <img
-        id="destBg"
-        class="dest-bg"
-        src="Assets/Foto/UIAssets/Bali-Destinasi.jpg"
-        alt=""
-      />
+    <section id="destinations" class="destinations">
+      <div class="dest-showcase">
+        <img
+          id="destBg"
+          class="dest-bg"
+          src="Assets/Foto/UIAssets/Bali-Destinasi.jpg"
+          alt=""
+        />
 
-      <div id="destInfo" class="dest-info">
-        <h2 class="dest-heading">Explore Popular Destinations</h2>
-        <h3 id="destTitle" class="dest-title">Bali</h3>
-        <p class="dest-location">
-          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-          <span id="destLocation">Bali</span>
-        </p>
-        <p id="destDesc" class="dest-desc">
-          Pulau dengan pantai, budaya, dan panorama alam.
-        </p>
-        <div class="d-flex flex-wrap gap-3">
-          <a href="#paket" class="btn btn-orange btn-lg"
-            >Lihat Paket</a
-          >
-          <a href="#" class="btn btn-outline-light btn-lg"
-            >Lihat Detail</a
-          >
+        <h2 class="dest-heading">Eksplor Destinasi Favorit</h2>
+
+        <div id="destInfo" class="dest-info">
+          <h3 id="destTitle" class="dest-title">Bali</h3>
+          <p class="dest-location">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span id="destLocation">Bali</span>
+          </p>
+          <p id="destDesc" class="dest-desc">
+            Pulau dengan pantai, budaya, dan panorama alam.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#packages" class="btn btn-orange btn-lg">Lihat Paket</a>
+            <a href="detail.html?id=bali" id="destDetailLink" class="btn btn-outline-light btn-lg">Lihat Detail</a>
+          </div>
+        </div>
+
+        <div class="dest-panel">
+          <div class="dest-nav">
+            <button
+              type="button"
+              id="destPrev"
+              class="dest-arrow"
+              aria-label="Sebelumnya"
+            >
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <span id="destPage" class="dest-page" aria-live="polite"
+              >1 / 1</span
+            >
+            <button
+              type="button"
+              id="destNext"
+              class="dest-arrow"
+              aria-label="Berikutnya"
+            >
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="dest-panel">
-        <div class="dest-cards">
-          <button type="button" class="dest-card">
-            <img
-              src="Assets/Foto/UIAssets/Bali-Destinasi.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <span class="dest-card-body">
-              <span class="dest-card-name">Bali</span>
-              <span class="dest-card-loc">Bali</span>
-              <span class="dest-card-desc"
-                >Pulau dengan pantai, budaya, dan panorama alam.</span
+      <div class="dest-explorer">
+        <div class="container">
+          <h3 class="dest-explorer-title">Semua Destinasi</h3>
+
+          <div class="dest-tools">
+            <div class="dest-filters" role="group" aria-label="Filter kategori">
+              <button
+                type="button"
+                class="dest-filter active"
+                data-category="all"
+                aria-pressed="true"
               >
-            </span>
-          </button>
-
-          <button type="button" class="dest-card">
-            <img
-              src="Assets/Foto/UIAssets/Raja-Ampat-Destinasi.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <span class="dest-card-body">
-              <span class="dest-card-name">Raja Ampat</span>
-              <span class="dest-card-loc">Papua Barat Daya</span>
-              <span class="dest-card-desc"
-                >Kepulauan dengan keindahan laut dan terumbu karang.</span
+                Semua
+              </button>
+              <button
+                type="button"
+                class="dest-filter"
+                data-category="pantai"
+                aria-pressed="false"
               >
-            </span>
-          </button>
-
-          <button type="button" class="dest-card">
-            <img
-              src="Assets/Foto/UIAssets/Bromo-Destinasi.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <span class="dest-card-body">
-              <span class="dest-card-name">Bromo</span>
-              <span class="dest-card-loc">Jawa Timur</span>
-              <span class="dest-card-desc"
-                >Pegunungan dengan panorama matahari terbit.</span
+                Pantai
+              </button>
+              <button
+                type="button"
+                class="dest-filter"
+                data-category="bahari"
+                aria-pressed="false"
               >
-            </span>
-          </button>
-
-          <button type="button" class="dest-card">
-            <img
-              src="Assets/Foto/UIAssets/Labuan-Bajo-Destinasi.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <span class="dest-card-body">
-              <span class="dest-card-name">Labuan Bajo</span>
-              <span class="dest-card-loc">Nusa Tenggara Timur</span>
-              <span class="dest-card-desc"
-                >Gerbang menuju Pulau Komodo dan gugusan pulau eksotis.</span
-              > 
-            </span>
-          </button>
-
-          <button type="button" class="dest-card">
-            <img
-              src="Assets/Foto/UIAssets/Borobudur-Destinasi.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <span class="dest-card-body">
-              <span class="dest-card-name">Borobudur</span>
-              <span class="dest-card-loc">Jawa Tengah</span>
-              <span class="dest-card-desc"
-                >Candi Buddha warisan dunia dengan panorama sunrise yang
-                memukau.</span
+                Bahari
+              </button>
+              <button
+                type="button"
+                class="dest-filter"
+                data-category="gunung"
+                aria-pressed="false"
               >
-            </span>
-          </button>
-
-          <button type="button" class="dest-card">
-            <img
-              src="Assets/Foto/UIAssets/Danau-Toba-Destinasi.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <span class="dest-card-body">
-              <span class="dest-card-name">Danau Toba</span>
-              <span class="dest-card-loc">Sumatera Utara</span>
-              <span class="dest-card-desc"
-                >Danau vulkanik raksasa dengan Pulau Samosir dan budaya
-                Batak.</span
+                Gunung
+              </button>
+              <button
+                type="button"
+                class="dest-filter"
+                data-category="budaya"
+                aria-pressed="false"
               >
-            </span>
-          </button>
-
-          <button type="button" class="dest-card">
-            <img
-              src="Assets/Foto/UIAssets/Lombok-Destinasi.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <span class="dest-card-body">
-              <span class="dest-card-name">Lombok</span>
-              <span class="dest-card-loc">Nusa Tenggara Barat</span>
-              <span class="dest-card-desc"
-                >Pulau dengan pantai jernih, Gunung Rinjani, dan gugusan
-                Gili.</span
+                Budaya
+              </button>
+              <button
+                type="button"
+                class="dest-filter"
+                data-category="alam"
+                aria-pressed="false"
               >
-            </span>
-          </button>
+                Alam
+              </button>
+            </div>
 
-          <button type="button" class="dest-card">
-            <img
-              src="Assets/Foto/UIAssets/Yogya-Destinasi.jpg"
-              alt=""
-              loading="lazy"
+            <input
+              type="search"
+              id="destSearch"
+              class="form-control"
+              placeholder="Cari destinasi... "
+              aria-label="Cari destinasi"
             />
-            <span class="dest-card-body">
-              <span class="dest-card-name">Yogya</span>
-              <span class="dest-card-loc">Daerah Istimewa Yogyakarta</span>
-              <span class="dest-card-desc"
-                >Kota budaya dengan keraton, candi, dan kuliner khas yang
-                melegenda.</span
-              >
-            </span>
-          </button>
-        </div>
+          </div>
 
-        <div class="dest-nav">
-          <button
-            type="button"
-            id="destPrev"
-            class="dest-arrow"
-            aria-label="Sebelumnya"
-          >
-            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-          </button>
-          <span id="destPage" class="dest-page" aria-live="polite">1 / 1</span>
-          <button
-            type="button"
-            id="destNext"
-            class="dest-arrow"
-            aria-label="Berikutnya"
-          >
-            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-          </button>
+          <!-- Kartu dirender oleh script.js -->
+          <div id="destResults">
+            <div id="destPopularWrap" class="dest-group">
+              <h4 class="dest-group-title">
+                <i class="fa-solid fa-star" aria-hidden="true"></i> Destinasi Favorit
+              </h4>
+              <div id="destGridPopular" class="row g-3 g-lg-4"></div>
+              <button type="button" class="dest-toggle" data-group="popular" hidden></button>
+            </div>
+
+            <div id="destOtherWrap" class="dest-group">
+              <h4 class="dest-group-title">Destinasi Lainnya</h4>
+              <div id="destGridOther" class="row g-3 g-lg-4"></div>
+              <button type="button" class="dest-toggle" data-group="other" hidden></button>
+            </div>
+          </div>
+          <p id="destEmpty" class="text-center text-muted mt-4" hidden>
+            Destinasi tidak ditemukan.
+          </p>
         </div>
       </div>
     </section>
+
+    <!-- ===== PACKAGES ===== -->
+    <section id="packages" class="packages">
+      <div class="container">
+        <div class="packages-head">
+          <span class="packages-label">Paket Wisata</span>
+          <h2 class="packages-title">Choose Your Next Adventure</h2>
+          <p class="packages-desc">
+            Paket terkurasi dengan harga transparan, sudah termasuk
+            transportasi, penginapan, tiket masuk, dan pemandu.
+          </p>
+        </div>
+
+        <!-- Tiket dirender oleh script.js (initPackages) -->
+        <div id="packageGrid" class="row g-4 justify-content-center"></div>
+      </div>
+    </section>
+
+    <div
+      class="modal fade"
+      id="destModal"
+      tabindex="-1"
+      aria-labelledby="destModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <img id="destModalImg" class="dest-modal-img" src="" alt="" />
+          <div class="modal-body">
+            <h5 id="destModalTitle" class="modal-title"></h5>
+            <p id="destModalLoc" class="text-muted"></p>
+            <p id="destModalDesc"></p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- ===== SCRIPT ===== -->
     <script
@@ -419,6 +424,7 @@
       integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
       crossorigin="anonymous"
     ></script>
+    <script src="Assets/JS/data.js"></script>
     <script src="Assets/JS/script.js"></script>
   </body>
 </html>

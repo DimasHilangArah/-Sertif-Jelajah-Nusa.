@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Detail destinasi wisata di Indonesia bersama JelajahNusa."
+    />
+    <title>Detail Destinasi | JelajahNusa</title>
+    <link rel="icon" href="Assets/Foto/UIAssets/Logo.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    />
+
+    <link rel="stylesheet" href="Assets/CSS/style.css" />
+    <link rel="stylesheet" href="Assets/CSS/detail.css" />
+  </head>
+
+  <body>
+    <!-- ===== NAVBAR (sama dengan index.html, link mengarah ke index.html) ===== -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container position-relative">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2 fs-4 fw-bold"
+          href="index.html#beranda"
+        >
+          <img
+            src="Assets/Foto/UIAssets/Logo.png"
+            alt=""
+            width="30"
+            height="30"
+          />
+          Jelajah<span>Nusa</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#beranda">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#tentang">Tentang Kami</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html#destinations"
+                >Destinasi</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#packages">Paket</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#kontak">Kontak</a>
+            </li>
+          </ul>
+          <a href="index.html#packages" class="btn btn-orange ms-auto"
+            >Langsung Booking</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Isi halaman, diisi oleh detail.js berdasarkan ?id=... di URL -->
+    <div id="detailContent">
+      <header class="detail-hero">
+        <img id="detailBg" class="detail-hero-bg" src="" alt="" />
+
+        <div class="container detail-hero-content">
+          <nav aria-label="breadcrumb" class="detail-crumb">
+            <a href="index.html">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#destinations">Destinasi</a>
+            <span aria-hidden="true">/</span>
+            <span id="detailCrumb" aria-current="page"></span>
+          </nav>
+
+          <div id="detailBadges" class="detail-badges"></div>
+          <h1 id="detailTitle" class="detail-title"></h1>
+          <p class="detail-location">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span id="detailLocation"></span>
+          </p>
+        </div>
+      </header>
+
+      <main class="detail-main">
+        <div class="container">
+          <div class="row g-5">
+            <div class="col-lg-8">
+              <h2 class="detail-section-title">Tentang Destinasi</h2>
+              <p id="detailDesc" class="detail-text"></p>
+
+              <div id="detailHighlightsWrap" class="detail-block">
+                <h2 class="detail-section-title">Highlight</h2>
+                <ul id="detailHighlights" class="detail-highlights"></ul>
+              </div>
+            </div>
+
+            <aside class="col-lg-4">
+              <div class="detail-card">
+                <h2 class="detail-card-title">Info Singkat</h2>
+
+                <ul class="detail-info">
+                  <li>
+                    <span class="detail-info-label">Lokasi</span>
+                    <span id="detailInfoLocation" class="detail-info-value"></span>
+                  </li>
+                  <li id="detailInfoBestRow">
+                    <span class="detail-info-label">Waktu terbaik</span>
+                    <span id="detailInfoBest" class="detail-info-value"></span>
+                  </li>
+                  <li>
+                    <span class="detail-info-label">Kategori</span>
+                    <span id="detailInfoCategory" class="detail-info-value"></span>
+                  </li>
+                </ul>
+
+                <a
+                  id="detailPackageBtn"
+                  href="index.html#packages"
+                  class="btn btn-orange w-100 mb-2"
+                  hidden
+                  >Lihat Paket</a
+                >
+                <a
+                  href="index.html#destinations"
+                  class="btn btn-outline-secondary w-100"
+                  >Kembali ke Destinasi</a
+                >
+              </div>
+            </aside>
+          </div>
+
+          <section id="detailRelatedWrap" class="detail-block">
+            <h2 class="detail-section-title">Destinasi Serupa</h2>
+            <div id="detailRelated" class="row g-3 g-lg-4"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Show when ?id=... does not match any destination -->
+    <div id="detailNotFound" class="detail-notfound" hidden>
+      <div class="container">
+        <h1>Destinasi tidak ditemukan</h1>
+        <p>Destinasi yang kamu cari belum tersedia atau link-nya salah.</p>
+        <a href="index.html#destinations" class="btn btn-orange btn-lg"
+          >Lihat Semua Destinasi</a
+        >
+      </div>
+    </div>
+
+    <!-- ===== SCRIPT (urutan penting: data.js dulu) ===== -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+      crossorigin="anonymous"
+    ></script>
+    <script src="Assets/JS/data.js"></script>
+    <script src="Assets/JS/script.js"></script>
+    <script src="Assets/JS/detail.js"></script>
+  </body>
+</html>
