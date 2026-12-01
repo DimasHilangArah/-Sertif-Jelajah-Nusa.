@@ -180,6 +180,15 @@ function matchesFilter(item) {
 const GROUPS = {
   popular: { wrap: "destPopularWrap", grid: "destGridPopular" },
   other: { wrap: "destOtherWrap", grid: "destGridOther" },
+  packageRecommended: {
+    wrap: "packageRecommendedWrap",
+    grid: "packageRecommendedGrid",
+  },
+  packageFavorite: {
+    wrap: "packageFavoriteWrap",
+    grid: "packageFavoriteGrid",
+  },
+  packageOther: { wrap: "packageOtherWrap", grid: "packageOtherGrid" },
 };
 
 function playAnim(el, index) {
@@ -190,7 +199,13 @@ function playAnim(el, index) {
 }
 
 // true = the entire group is expanded
-const expanded = { popular: false, other: false };
+const expanded = {
+  popular: false,
+  other: false,
+  packageRecommended: false,
+  packageFavorite: false,
+  packageOther: false,
+};
 
 function updateRows(key, animate) {
   const wrap = document.getElementById(GROUPS[key].wrap);
@@ -311,13 +326,33 @@ function initExplorer() {
   renderExplorer();
 }
 
-// ===== PACKAGES (kartu tiket) =====
-function formatCurrency(n) {
+// ===== PACKAGES (kartu tiket + filter + search) =====
+// Tempel DI BAWAH kode explorer (setelah updateRows/playAnim/GROUPS/expanded),
+// di atas bagian "// ===== INIT =====".
+// Memakai: createEl, GROUPS, expanded, playAnim, updateRows (script.js)
+// dan array `packages` + `destinations` (data.js).
+
+const PACKAGE_GROUP_KEYS = [
+  "packageRecommended",
+  "packageFavorite",
+  "packageOther",
+];
+
+const pkgState = { category: "semua", query: "" };
+let recommendedPackageIds = new Set();
+
+function formatRupiah(n) {
   return "Rp" + n.toLocaleString("id-ID");
 }
 
-// The barcode is created from a seed (package id): its shape is random but
-// always the same for the same package, so each ticket gets its own barcode.
+function packageDest(item) {
+  return destinations.find(function (d) {
+    return d.id === item.destinationId;
+  });
+}
+
+// Barcode dibuat dari seed (id paket): bentuknya acak tapi SELALU sama
+// untuk paket yang sama, jadi setiap tiket punya barcode sendiri.
 function createBarcode(seed) {
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(NS, "svg");
@@ -350,20 +385,18 @@ function createBarcode(seed) {
   return svg;
 }
 
-function createPackageCard(item, index) {
-  const destination = destinations.find(function (destinationItem) {
-    return destinationItem.id === item.destinationId;
-  });
+function createPackageCard(item) {
+  const dest = packageDest(item);
 
-  const col = createEl("div", "col-12 col-md-6 col-xl-3 d-flex");
+  const col = createEl("div", "col-12 col-md-6 col-xl-3");
   const ticket = createEl("article", "ticket w-100");
   const body = createEl("div", "ticket-body");
 
-  // --- Foto ---
+  // --- Foto (diambil dari data destinasi) ---
   const photo = createEl("div", "ticket-photo");
   const img = createEl("img");
-  img.src = destination.image;
-  img.alt = destination.name;
+  img.src = dest.image;
+  img.alt = dest.name;
   img.loading = "lazy";
   photo.append(img);
 
@@ -371,7 +404,7 @@ function createPackageCard(item, index) {
   const main = createEl("div", "ticket-main");
 
   const place = createEl("p", "ticket-dest");
-  place.append(createEl("i", "fa-solid fa-location-dot"), " " + destination.name);
+  place.append(createEl("i", "fa-solid fa-location-dot"), " " + dest.name);
 
   const meta = createEl("div", "ticket-meta");
 
@@ -384,7 +417,7 @@ function createPackageCard(item, index) {
   const price = createEl("div");
   price.append(
     createEl("span", "ticket-label", "Harga / orang"),
-    createEl("strong", "ticket-price", formatCurrency(item.price)),
+    createEl("strong", "ticket-price", formatRupiah(item.price)),
   );
   meta.append(duration, price);
 
@@ -397,7 +430,8 @@ function createPackageCard(item, index) {
 
   // --- Stub (bagian sobek): barcode + tombol ---
   const stub = createEl("div", "ticket-stub");
-  const code = "JN-" + String(index + 1).padStart(4, "0");
+  // nomor tiket mengikuti urutan di array, bukan hasil filter
+  const code = "JN-" + String(packages.indexOf(item) + 1).padStart(4, "0");
 
   const btn = createEl("button", "btn btn-orange w-100", "Detail Paket");
   btn.type = "button";
@@ -412,11 +446,123 @@ function createPackageCard(item, index) {
   return col;
 }
 
-function initPackages() {
-  const grid = document.getElementById("packageGrid");
-  if (!grid) return;
+// Kategori paket = kategori destinasinya
+function matchesPackage(item) {
+  const dest = packageDest(item);
+  const categories = dest.category.map(function (c) {
+    return c.toLowerCase();
+  });
+  const q = pkgState.query.trim().toLowerCase();
 
-  grid.replaceChildren(...packages.map(createPackageCard));
+  const byCategory =
+    pkgState.category === "semua" || categories.includes(pkgState.category);
+
+  const byQuery =
+    q === "" ||
+    [item.name, dest.name, item.highlight, ...categories]
+      .join(" ")
+      .toLowerCase()
+      .includes(q);
+
+  return byCategory && byQuery;
+}
+
+function renderPackages(animate) {
+  const results = packages.filter(matchesPackage);
+  const recommended = results.filter(function (item) {
+    return recommendedPackageIds.has(item.id);
+  });
+  const favorites = results.filter(function (item) {
+    return item.starred;
+  });
+
+  renderPackageGroup("packageRecommended", recommended, animate);
+  renderPackageGroup("packageFavorite", favorites, animate);
+  renderPackageGroup("packageOther", results, animate);
+
+  document.getElementById("packageEmpty").hidden = results.length > 0;
+}
+
+function renderPackageGroup(key, list, animate) {
+  const wrap = document.getElementById(GROUPS[key].wrap);
+  const grid = document.getElementById(GROUPS[key].grid);
+  const cols = list.map(createPackageCard);
+
+  wrap.hidden = list.length === 0;
+  grid.replaceChildren(...cols);
+
+  if (animate) {
+    cols.forEach(function (col, i) {
+      playAnim(col, i);
+    });
+  }
+
+  updateRows(key);
+}
+
+function chooseRecommendedPackages() {
+  const shuffled = packages.slice();
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const randomIndex = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[i]];
+  }
+
+  return new Set(
+    shuffled.slice(0, 3).map(function (item) {
+      return item.id;
+    }),
+  );
+}
+
+function initPackages() {
+  const resultsEl = document.getElementById("packageResults");
+  if (!resultsEl) return;
+
+  const filters = document.querySelectorAll(".pkg-filter");
+  const search = document.getElementById("packageSearch");
+  recommendedPackageIds = chooseRecommendedPackages();
+
+  filters.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      pkgState.category = btn.dataset.category;
+
+      filters.forEach(function (b) {
+        const isOn = b === btn;
+        b.classList.toggle("active", isOn);
+        b.setAttribute("aria-pressed", isOn);
+      });
+
+      renderPackages(true);
+    });
+  });
+
+  search.addEventListener("input", function () {
+    pkgState.query = search.value;
+    renderPackages();
+  });
+
+  resultsEl.addEventListener("click", function (e) {
+    const toggle = e.target.closest(".dest-toggle");
+    if (!toggle) return;
+
+    const key = toggle.dataset.group;
+    expanded[key] = !expanded[key];
+    updateRows(key, expanded[key]);
+  });
+
+  // Jumlah tiket per baris berubah saat layar diubah ukurannya
+  let resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      PACKAGE_GROUP_KEYS.forEach(function (key) {
+        updateRows(key);
+      });
+    }, 150);
+  });
+
+  renderPackages();
 }
 
 // ===== INIT =====

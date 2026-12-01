@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Rancang sendiri perjalananmu bersama JelajahNusa: pilih destinasi, tanggal, dan fasilitas."
+    />
+    <title>Kustomasi Perjalanan | JelajahNusa</title>
+    <link rel="icon" href="Assets/Foto/UIAssets/Logo.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    />
+
+    <link rel="stylesheet" href="Assets/CSS/style.css" />
+    <link rel="stylesheet" href="Assets/CSS/kustom.css" />
+  </head>
+
+  <body>
+    <!-- ===== NAVBAR (sama dengan index.html, link mengarah ke index.html) ===== -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container position-relative">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2 fs-4 fw-bold"
+          href="index.html#beranda"
+        >
+          <img
+            src="Assets/Foto/UIAssets/Logo.png"
+            alt=""
+            width="30"
+            height="30"
+          />
+          Jelajah<span>Nusa</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#beranda">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#tentang">Tentang Kami</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#destinasi">Destinasi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html#paket"
+                >Paket</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#kontak">Kontak</a>
+            </li>
+          </ul>
+          <a href="index.html#paket" class="btn btn-orange ms-auto"
+            >Langsung Booking</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <main id="kustomPage" class="kustom">
+      <!-- Foto destinasi di belakang form; diganti oleh kustom.js -->
+      <img id="kustomBg" class="kustom-bg is-changing" alt="" />
+
+      <div class="container kustom-inner">
+        <div class="row g-5 align-items-center">
+          <!-- Kiri: pengantar + info destinasi terpilih -->
+          <div class="col-lg-5">
+            <span class="kustom-label">Kustomasi Perjalanan</span>
+            <h1 class="kustom-title">Rancang Liburanmu Sendiri</h1>
+            <p class="kustom-lead">
+              Pilih destinasi, atur tanggal, dan tentukan fasilitas yang kamu
+              butuhkan. Tim JelajahNusa akan menyiapkan penawaran yang pas untuk
+              perjalananmu.
+            </p>
+
+            <div id="kustomPreview" class="kustom-preview" hidden>
+              <p class="kustom-preview-loc">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span id="kPreviewLoc"></span>
+              </p>
+              <h2 id="kPreviewName" class="kustom-preview-name"></h2>
+              <p id="kPreviewDesc" class="kustom-preview-desc"></p>
+            </div>
+
+            <a href="index.html#paket" class="kustom-back">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              Kembali ke paket
+            </a>
+          </div>
+
+          <!-- Kanan: form -->
+          <div class="col-lg-7">
+            <div id="kustomCard" class="kustom-card">
+              <form id="kustomForm" novalidate>
+                <h2 class="kustom-card-title">Detail Perjalanan</h2>
+
+                <div class="kustom-mode mb-4">
+                  <p class="form-label">Jenis Perjalanan</p>
+                  <div class="btn-group w-100" role="group" aria-label="Jenis perjalanan">
+                    <button
+                      type="button"
+                      id="kModeCustom"
+                      class="btn btn-orange"
+                      aria-pressed="true"
+                    >
+                      Kustom
+                    </button>
+                    <button
+                      type="button"
+                      id="kModePackage"
+                      class="btn btn-outline-secondary"
+                      aria-pressed="false"
+                    >
+                      Paket
+                    </button>
+                  </div>
+                  <div
+                    id="kSelectedPackage"
+                    class="kustom-selected-package mt-2"
+                    hidden
+                  >
+                    <span id="kSelectedPackageName"></span>
+                    <button
+                      type="button"
+                      id="kRemovePackage"
+                      class="btn btn-outline-danger btn-sm"
+                    >
+                      Hapus Paket
+                    </button>
+                  </div>
+                  <input type="hidden" id="kPaket" name="paket" value="" />
+                </div>
+
+                <!-- Notifikasi: muncul kalau ada kolom yang belum terisi / belum valid -->
+                <div id="kustomAlert" class="alert alert-danger kustom-alert" role="alert" hidden>
+                  <p class="kustom-alert-title">
+                    <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    Mohon lengkapi data berikut:
+                  </p>
+                  <ul id="kAlertList" class="kustom-alert-list"></ul>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="kNama" class="form-label">Nama Lengkap</label>
+                    <input
+                      type="text"
+                      id="kNama"
+                      class="form-control"
+                      placeholder="Nama kamu"
+                      autocomplete="name"
+                    />
+                    <div id="kNamaError" class="invalid-feedback"></div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="kEmail" class="form-label">Email</label>
+                    <input
+                      type="email"
+                      id="kEmail"
+                      class="form-control"
+                      placeholder="nama@email.com"
+                      autocomplete="email"
+                    />
+                    <div id="kEmailError" class="invalid-feedback"></div>
+                  </div>
+
+                  <div class="col-md-8">
+                    <label for="kDestinasi" class="form-label">Destinasi</label>
+                    <select id="kDestinasi" class="form-select">
+                      <option value="">Pilih destinasi</option>
+                    </select>
+                    <div id="kDestinasiError" class="invalid-feedback"></div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="kTamu" class="form-label">Wisatawan</label>
+                    <input
+                      type="number"
+                      id="kTamu"
+                      class="form-control"
+                      value="2"
+                      min="1"
+                      max="20"
+                    />
+                    <div id="kTamuError" class="invalid-feedback"></div>
+                    <div class="form-text">Maksimal 20 orang.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="kBerangkat" class="form-label">Tanggal Berangkat</label>
+                    <input type="date" id="kBerangkat" class="form-control" />
+                    <div id="kBerangkatError" class="invalid-feedback"></div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="kPulang" class="form-label">Tanggal Pulang</label>
+                    <input type="date" id="kPulang" class="form-control" />
+                    <div id="kPulangError" class="invalid-feedback"></div>
+                    <div id="kPulangHelp" class="form-text" hidden>
+                      Tanggal pulang mengikuti durasi paket yang dipilih.
+                    </div>
+                  </div>
+
+                  <div class="col-12" id="kDurasiRow" hidden>
+                    <p id="kDurasi" class="kustom-duration"></p>
+                  </div>
+
+                  <div class="col-12">
+                    <fieldset>
+                      <legend class="form-label">Fasilitas yang diinginkan</legend>
+                      <div class="kustom-checks">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" name="fasilitas" value="Transportasi" id="kF1" checked />
+                          <label class="form-check-label" for="kF1">Transportasi</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" name="fasilitas" value="Penginapan" id="kF2" checked />
+                          <label class="form-check-label" for="kF2">Penginapan</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" name="fasilitas" value="Tiket masuk" id="kF3" checked />
+                          <label class="form-check-label" for="kF3">Tiket masuk</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" name="fasilitas" value="Pemandu" id="kF4" checked />
+                          <label class="form-check-label" for="kF4">Pemandu</label>
+                        </div>
+                      </div>
+                      <div id="kFasilitasError" class="invalid-feedback"></div>
+                    </fieldset>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="kCatatan" class="form-label">Catatan tambahan (opsional)</label>
+                    <textarea
+                      id="kCatatan"
+                      class="form-control"
+                      rows="3"
+                      placeholder="Contoh: ingin sunrise di hari pertama, atau ada anak kecil"
+                    ></textarea>
+                  </div>
+
+                  <div class="col-12">
+                    <div id="kustomPrice" class="kustom-price" aria-live="polite">
+                      <p class="kustom-price-title">Estimasi Biaya</p>
+
+                      <p id="kPriceEmpty" class="kustom-price-empty">
+                        Pilih destinasi untuk melihat estimasi biaya.
+                      </p>
+
+                      <div id="kPriceBody" hidden>
+                        <div class="kustom-price-row">
+                          <span>Harga per orang</span>
+                          <span id="kPricePer"></span>
+                        </div>
+                        <div class="kustom-price-row">
+                          <span>Jumlah wisatawan</span>
+                          <span id="kPriceQty"></span>
+                        </div>
+                        <div class="kustom-price-row is-total">
+                          <span>Total</span>
+                          <strong id="kPriceTotal"></strong>
+                        </div>
+                        <p id="kPriceNote" class="kustom-price-note"></p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-orange btn-lg w-100">
+                      Kirim Permintaan
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <section
+                id="kPackagePicker"
+                class="kustom-package-picker"
+                aria-labelledby="kPackagePickerTitle"
+                hidden
+              >
+                <div class="kustom-package-picker-head">
+                  <div>
+                    <h3 id="kPackagePickerTitle">Pilih Paket</h3>
+                    <p class="mb-0">Cari dan pilih paket perjalanan.</p>
+                  </div>
+                  <button
+                    type="button"
+                    id="kPackagePickerClose"
+                    class="btn btn-outline-secondary"
+                    aria-label="Tutup pilihan paket"
+                  >
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                  </button>
+                </div>
+
+                <div class="kustom-package-tools">
+                  <div
+                    id="kPackageCategories"
+                    class="kustom-package-categories"
+                    role="group"
+                    aria-label="Filter kategori paket"
+                  ></div>
+                  <input
+                    type="search"
+                    id="kPackageSearch"
+                    class="form-control"
+                    placeholder="Cari nama atau destinasi..."
+                    aria-label="Cari paket"
+                  />
+                </div>
+
+                <div
+                  id="kPackageList"
+                  class="kustom-package-list"
+                  aria-live="polite"
+                ></div>
+
+                <div class="kustom-package-pagination">
+                  <button
+                    type="button"
+                    id="kPackagePrev"
+                    class="btn btn-outline-secondary"
+                  >
+                    Sebelumnya
+                  </button>
+                  <span id="kPackagePageLabel" aria-live="polite"></span>
+                  <button
+                    type="button"
+                    id="kPackageNext"
+                    class="btn btn-outline-secondary"
+                  >
+                    Berikutnya
+                  </button>
+                </div>
+              </section>
+
+              <!-- Tampil setelah form valid dikirim (simulasi, tanpa backend) -->
+              <div id="kustomSuccess" class="kustom-success" hidden>
+                <div class="alert alert-success kustom-notice" role="status">
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  <div>
+                    <strong>Permintaan berhasil dikirim!</strong>
+                    <span>
+                      Permintaan kustomasi kamu sudah tercatat (simulasi). Tim
+                      JelajahNusa akan menghubungi kamu lewat email.
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Struk: diisi oleh kustom.js -->
+                <div class="kustom-receipt-wrap print-area">
+                  <div id="kReceipt" class="kustom-receipt" aria-label="Struk permintaan kustomasi"></div>
+                </div>
+
+                <div class="kustom-actions">
+                  <button type="button" id="kPrint" class="btn btn-orange">
+                    <i class="fa-solid fa-print" aria-hidden="true"></i> Cetak Struk
+                  </button>
+                  <a href="index.html" class="btn btn-outline-secondary">Kembali ke Beranda</a>
+                  <button type="button" id="kReset" class="btn btn-outline-secondary">
+                    Buat Permintaan Baru
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== SCRIPT (urutan penting: data.js dulu) ===== -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+      crossorigin="anonymous"
+    ></script>
+    <script src="Assets/JS/data.js"></script>
+    <script src="Assets/JS/script.js"></script>
+    <script src="Assets/JS/kustom.js"></script>
+  </body>
+</html>

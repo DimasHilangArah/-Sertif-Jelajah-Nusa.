@@ -385,8 +385,84 @@
           </p>
         </div>
 
+        <div class="dest-tools">
+          <div class="dest-filters" role="group" aria-label="Filter kategori paket">
+            <button type="button" class="pkg-filter active" data-category="semua" aria-pressed="true">Semua</button>
+            <button type="button" class="pkg-filter" data-category="pantai" aria-pressed="false">Pantai</button>
+            <button type="button" class="pkg-filter" data-category="bahari" aria-pressed="false">Bahari</button>
+            <button type="button" class="pkg-filter" data-category="gunung" aria-pressed="false">Gunung</button>
+            <button type="button" class="pkg-filter" data-category="budaya" aria-pressed="false">Budaya</button>
+            <button type="button" class="pkg-filter" data-category="alam" aria-pressed="false">Alam</button>
+          </div>
+
+          <div class="dest-tools-end">
+            <input
+              type="search"
+              id="packageSearch"
+              class="form-control"
+              placeholder="Cari paket..."
+              aria-label="Cari paket"
+            />
+            <a href="kustom.html" class="btn btn-orange btn-custom">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+              Kustomasi Perjalanan
+            </a>
+          </div>
+        </div>
+
         <!-- Tiket dirender oleh script.js (initPackages) -->
-        <div id="packageGrid" class="row g-4 justify-content-center"></div>
+        <div id="packageResults">
+          <div id="packageRecommendedWrap" class="dest-group">
+            <h4 class="dest-group-title">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+              Paket Rekomendasi
+            </h4>
+            <div
+              id="packageRecommendedGrid"
+              class="row g-4 justify-content-center"
+            ></div>
+            <button
+              type="button"
+              class="dest-toggle"
+              data-group="packageRecommended"
+              hidden
+            ></button>
+          </div>
+
+          <div id="packageFavoriteWrap" class="dest-group">
+            <h4 class="dest-group-title">
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              Paket Favorit
+            </h4>
+            <div
+              id="packageFavoriteGrid"
+              class="row g-4 justify-content-center"
+            ></div>
+            <button
+              type="button"
+              class="dest-toggle"
+              data-group="packageFavorite"
+              hidden
+            ></button>
+          </div>
+
+          <div id="packageOtherWrap" class="dest-group">
+            <h4 class="dest-group-title">Paket Lainnya</h4>
+            <div
+              id="packageOtherGrid"
+              class="row g-4 justify-content-center"
+            ></div>
+            <button
+              type="button"
+              class="dest-toggle"
+              data-group="packageOther"
+              hidden
+            ></button>
+          </div>
+        </div>
+        <p id="packageEmpty" class="packages-empty text-center" hidden>
+          Paket tidak ditemukan.
+        </p>
       </div>
     </section>
 

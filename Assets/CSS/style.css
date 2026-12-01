@@ -1052,13 +1052,21 @@ body {
 /* ===== PACKAGES ===== */
 .packages {
   padding: 100px 0;
-  background: var(--green);
   color: var(--white);
+  /* hijau + gradasi kuning tipis dari pojok kiri atas ke kanan bawah */
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 200, 61, 0.22) 0%,
+      rgba(255, 200, 61, 0.07) 35%,
+      rgba(255, 200, 61, 0) 60%
+    ),
+    var(--green);
 }
 
 .packages-head {
   max-width: 640px;
-  margin: 0 auto 56px;
+  margin: 0 auto 48px;
   text-align: center;
 }
 
@@ -1083,6 +1091,90 @@ body {
   line-height: 1.8;
 }
 
+.packages-empty {
+  margin-top: 32px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.packages .dest-group-title {
+  color: var(--white);
+}
+
+/* ===== TOOLBAR (filter + search + tombol kustomasi) ===== */
+/* .dest-tools, .dest-filters, .dest-group, .dest-toggle dipakai bareng explorer.
+   Tombol filter paket pakai class .pkg-filter supaya tidak bentrok dengan
+   filter explorer. */
+.pkg-filter {
+  padding: 8px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink-3);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--dur),
+    border-color var(--dur),
+    color var(--dur);
+}
+
+.pkg-filter:hover {
+  border-color: var(--orange);
+  color: var(--orange-dark);
+}
+
+/* aktif = oranye (kalau hijau, tombolnya menyatu dengan background) */
+.pkg-filter.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+}
+
+.dest-tools-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.dest-tools-end .form-control {
+  width: 200px; /* ukuran dasar eksplisit, supaya tidak melebar seukuran input bawaan */
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.btn-custom {
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-custom i {
+  margin-right: 6px;
+}
+
+/* "Lihat Semuanya" versi background gelap */
+.packages .dest-toggle {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: var(--white);
+}
+
+.packages .dest-toggle:hover,
+.packages .dest-toggle:focus-visible {
+  background: var(--white);
+  color: var(--green);
+}
+
+@media (max-width: 575px) {
+  .dest-tools-end {
+    width: 100%;
+  }
+  .btn-custom {
+    width: 100%;
+  }
+}
+
 /* ===== KARTU TIKET (vertikal) ===== */
 .ticket {
   --paper: #fff7e8; /* krem kertas tiket */
@@ -1091,6 +1183,7 @@ body {
   --y: calc(100% - var(--stub) + 1.5px); /* posisi garis sobek dari atas */
 
   max-width: 380px;
+  height: 100%;
   margin-inline: auto;
   /* drop-shadow dipakai (bukan box-shadow) supaya bayangan ikut
      mengikuti bentuk tiket yang sudah di-mask */
@@ -1148,6 +1241,8 @@ body {
 
 /* --- Info utama --- */
 .ticket-main {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   padding: 16px 20px 18px;
 }
@@ -1178,31 +1273,38 @@ body {
 }
 
 .ticket-meta {
+  display: grid;
+  gap: 6px;
+  margin-top: auto; /* selalu menempel di dasar, sejajar antar tiket */
+}
+
+.ticket-meta > div {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 12px;
 }
 
 .ticket-label {
-  display: block;
   color: var(--gray-500);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .ticket-value {
-  display: block;
   color: var(--green);
   font-size: 0.9rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .ticket-price {
-  display: block;
   color: var(--orange-dark);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 /* --- Stub: bagian sobek --- */
@@ -1232,7 +1334,6 @@ body {
 .ticket-stub .btn {
   margin-top: auto;
 }
-
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1199px) {
   .destinations {
