@@ -526,9 +526,26 @@
   font-weight: 600;
 }
 
+.kustom-price-row.is-subtotal {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--green);
+  font-weight: 600;
+}
+
 .kustom-price-row.is-total strong {
   color: var(--orange-dark);
   font-size: 1.3rem;
+}
+
+.kustom-price-row.is-subtotal strong {
+  color: var(--green);
+}
+
+.kustom-price-facilities .kustom-price-row {
+  padding-left: 12px;
+  font-size: 0.82rem;
 }
 
 .kustom-price-note {
@@ -668,15 +685,42 @@
 }
 
 /* ----- Cetak: hanya struk yang dicetak ----- */
+@page {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
 @media print {
   body * {
     visibility: hidden;
   }
 
+  html,
+  body,
   .kustom,
-  .kustom-inner {
+  .kustom-inner,
+  .kustom-card,
+  #kustomSuccess {
     position: static;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
     overflow: visible;
+  }
+
+  .kustom-card {
+    backdrop-filter: none;
+    transform: none;
+  }
+
+  .kustom {
+    background: none;
+  }
+
+  .kustom::before {
+    display: none;
   }
 
   .print-area,
@@ -689,9 +733,39 @@
     top: 0;
     left: 50%;
     width: 100%;
-    max-width: 380px;
+    max-width: 760px;
     margin: 0;
     filter: none;
     transform: translateX(-50%);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .kustom-receipt {
+    -webkit-mask: none;
+    mask: none;
+    padding: 12px 22px 18px;
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+
+  .receipt-line {
+    margin: 5px 0;
+  }
+
+  .receipt-row {
+    padding: 1px 0;
+  }
+
+  .receipt-hint {
+    margin-bottom: 2px;
+  }
+
+  .receipt-barcode {
+    height: 36px;
+  }
+
+  .receipt-code {
+    margin-bottom: 8px;
   }
 }

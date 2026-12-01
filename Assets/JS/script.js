@@ -40,6 +40,16 @@ function initNavbarScroll() {
   const navbar = document.querySelector(".navbar");
   if (!navbar) return;
 
+  const navbarCollapse = navbar.querySelector(".navbar-collapse");
+  if (navbarCollapse) {
+    navbarCollapse.addEventListener("show.bs.collapse", function () {
+      navbar.classList.add("menu-open");
+    });
+    navbarCollapse.addEventListener("hidden.bs.collapse", function () {
+      navbar.classList.remove("menu-open");
+    });
+  }
+
   function update() {
     navbar.classList.toggle("scrolled", window.scrollY > 60);
   }
@@ -59,18 +69,27 @@ function initDestinations() {
   const infoEl = document.getElementById("destInfo");
   if (items.length === 0 || !bgEl || !infoEl) return;
 
+  const showcaseEl = bgEl.parentElement;
+  const headingEl = showcaseEl.querySelector(".dest-heading");
   const titleEl = document.getElementById("destTitle");
   const locationEl = document.getElementById("destLocation");
   const descEl = document.getElementById("destDesc");
   const prevBtn = document.getElementById("destPrev");
   const nextBtn = document.getElementById("destNext");
   const counterEl = document.getElementById("destPage");
+  const mobileQuery = window.matchMedia("(max-width: 767px)");
 
   const total = items.length;
   const FADE_MS = 300;
 
   let activeIndex = 0;
   let fadeTimer;
+
+  function fillDescription(item) {
+    descEl.textContent = mobileQuery.matches
+      ? item.shortDesc || item.desc
+      : item.desc;
+  }
 
   function fillInfo() {
     const item = items[activeIndex];
@@ -83,13 +102,15 @@ function initDestinations() {
     bgEl.src = item.image;
     titleEl.textContent = item.name;
     locationEl.textContent = item.location;
-    descEl.textContent = item.desc;
+    fillDescription(item);
     counterEl.textContent = activeIndex + 1 + " / " + total;
   }
 
   function setFading(isFading) {
+    showcaseEl.classList.toggle("is-changing", isFading);
     bgEl.classList.toggle("is-changing", isFading);
     infoEl.classList.toggle("is-changing", isFading);
+    if (headingEl) headingEl.classList.toggle("is-changing", isFading);
   }
 
   function goTo(index) {
@@ -105,6 +126,10 @@ function initDestinations() {
 
   prevBtn.addEventListener("click", function () {
     goTo(activeIndex - 1);
+  });
+
+  mobileQuery.addEventListener("change", function () {
+    fillDescription(items[activeIndex]);
   });
 
   nextBtn.addEventListener("click", function () {
@@ -258,12 +283,17 @@ function renderGroup(key, list, animate) {
 
 function renderExplorer(animate) {
   const results = destinations.filter(matchesFilter);
-  const popular = results.filter(function (d) {
-    return d.starred;
-  });
-  const others = results.filter(function (d) {
-    return !d.starred;
-  });
+  const isFiltered = state.category !== "all" || state.query.trim() !== "";
+  const popular = isFiltered
+    ? []
+    : results.filter(function (d) {
+        return d.starred;
+      });
+  const others = isFiltered
+    ? results
+    : results.filter(function (d) {
+        return !d.starred;
+      });
 
   renderGroup("popular", popular, animate);
   renderGroup("other", others, animate);
@@ -388,7 +418,7 @@ function createBarcode(seed) {
 function createPackageCard(item) {
   const dest = packageDest(item);
 
-  const col = createEl("div", "col-12 col-md-6 col-xl-3");
+  const col = createEl("div", "col-6 col-xl-3");
   const ticket = createEl("article", "ticket w-100");
   const body = createEl("div", "ticket-body");
 
@@ -469,12 +499,18 @@ function matchesPackage(item) {
 
 function renderPackages(animate) {
   const results = packages.filter(matchesPackage);
-  const recommended = results.filter(function (item) {
-    return recommendedPackageIds.has(item.id);
-  });
-  const favorites = results.filter(function (item) {
-    return item.starred;
-  });
+  const isFiltered =
+    pkgState.category !== "semua" || pkgState.query.trim() !== "";
+  const recommended = isFiltered
+    ? []
+    : results.filter(function (item) {
+        return recommendedPackageIds.has(item.id);
+      });
+  const favorites = isFiltered
+    ? []
+    : results.filter(function (item) {
+        return item.starred;
+      });
 
   renderPackageGroup("packageRecommended", recommended, animate);
   renderPackageGroup("packageFavorite", favorites, animate);
@@ -515,12 +551,66 @@ function chooseRecommendedPackages() {
   );
 }
 
+function activatePackageDetailTab(activeTab) {
+  const tabs = Array.from(
+    document.querySelectorAll("#packageDetailTabs [data-package-tab]"),
+  );
+
+  tabs.forEach(function (tab) {
+    const isActive = tab === activeTab;
+    tab.classList.toggle("active", isActive);
+    tab.setAttribute("aria-selected", String(isActive));
+    tab.tabIndex = isActive ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !isActive;
+  });
+}
+
+function renderPackageDetail(item) {
+  const dest = packageDest(item);
+  if (!dest) return;
+
+  const image = document.getElementById("packageModalImg");
+  image.src = dest.image;
+  image.alt = "Pemandangan " + dest.name;
+  document.getElementById("packageModalTitle").textContent = item.name;
+  document.getElementById("packageModalDestination").textContent =
+    dest.name === dest.location ? dest.name : dest.name + ", " + dest.location;
+  document.getElementById("packageModalDuration").textContent = item.duration;
+  document.getElementById("packageModalPrice").textContent = formatRupiah(
+    item.price,
+  );
+  document.getElementById("packageModalHighlight").textContent = item.highlight;
+  document.getElementById("packageModalDescription").textContent = dest.desc;
+  document.getElementById("packageModalLocation").textContent = dest.location;
+  document.getElementById("packageModalCategories").textContent =
+    dest.category.join(", ");
+  document.getElementById("packageModalBooking").href =
+    "kustom.html?paket=" + encodeURIComponent(item.id);
+
+  const bestTimeRow = document.getElementById("packageBestTimeRow");
+  bestTimeRow.hidden = !dest.bestTime;
+  document.getElementById("packageModalBestTime").textContent =
+    dest.bestTime || "";
+
+  const highlights = document.getElementById("packageModalHighlights");
+  highlights.replaceChildren(
+    ...dest.highlights.map(function (highlight) {
+      return createEl("li", "", highlight);
+    }),
+  );
+}
+
 function initPackages() {
   const resultsEl = document.getElementById("packageResults");
   if (!resultsEl) return;
 
   const filters = document.querySelectorAll(".pkg-filter");
   const search = document.getElementById("packageSearch");
+  const detailModalEl = document.getElementById("packageModal");
+  const detailModal = detailModalEl
+    ? new bootstrap.Modal(detailModalEl)
+    : null;
+  const detailTabs = document.getElementById("packageDetailTabs");
   recommendedPackageIds = chooseRecommendedPackages();
 
   filters.forEach(function (btn) {
@@ -543,6 +633,21 @@ function initPackages() {
   });
 
   resultsEl.addEventListener("click", function (e) {
+    const detailButton = e.target.closest("[data-package]");
+    if (detailButton) {
+      const item = packages.find(function (pkg) {
+        return pkg.id === detailButton.dataset.package;
+      });
+
+      if (!item || !detailModal) return;
+      renderPackageDetail(item);
+      activatePackageDetailTab(
+        document.querySelector("#packageDetailTabs [data-package-tab]"),
+      );
+      detailModal.show();
+      return;
+    }
+
     const toggle = e.target.closest(".dest-toggle");
     if (!toggle) return;
 
@@ -550,6 +655,32 @@ function initPackages() {
     expanded[key] = !expanded[key];
     updateRows(key, expanded[key]);
   });
+
+  if (detailTabs) {
+    detailTabs.addEventListener("click", function (e) {
+      const tab = e.target.closest("[data-package-tab]");
+      if (tab) activatePackageDetailTab(tab);
+    });
+
+    detailTabs.addEventListener("keydown", function (e) {
+      const tabs = Array.from(
+        detailTabs.querySelectorAll("[data-package-tab]"),
+      );
+      const currentIndex = tabs.indexOf(document.activeElement);
+      let nextIndex = currentIndex;
+
+      if (e.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") {
+        nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      } else if (e.key === "Home") nextIndex = 0;
+      else if (e.key === "End") nextIndex = tabs.length - 1;
+      else return;
+
+      e.preventDefault();
+      activatePackageDetailTab(tabs[nextIndex]);
+      tabs[nextIndex].focus();
+    });
+  }
 
   // Jumlah tiket per baris berubah saat layar diubah ukurannya
   let resizeTimer;
@@ -565,11 +696,66 @@ function initPackages() {
   renderPackages();
 }
 
+function initReviews() {
+  const section = document.getElementById("gallery");
+  const button = document.getElementById("reviewsToggle");
+  if (!section || !button) return;
+
+  const responsiveQuery = window.matchMedia("(max-width: 1199px)");
+
+  function setResponsiveState(isResponsive) {
+    section.classList.toggle("reviews-collapsed", isResponsive);
+    section.classList.remove("reviews-expanded");
+    button.hidden = !isResponsive;
+    button.textContent = "Lihat Ulasan Lainnya";
+    button.setAttribute("aria-expanded", "false");
+  }
+
+  button.addEventListener("click", function () {
+    const isExpanded = section.classList.toggle("reviews-expanded");
+    section.classList.toggle("reviews-collapsed", !isExpanded);
+    button.textContent = isExpanded
+      ? "Sembunyikan Ulasan"
+      : "Lihat Ulasan Lainnya";
+    button.setAttribute("aria-expanded", String(isExpanded));
+  });
+
+  responsiveQuery.addEventListener("change", function (event) {
+    setResponsiveState(event.matches);
+  });
+  setResponsiveState(responsiveQuery.matches);
+}
+
+function initContactForm() {
+  const form = document.getElementById("contactForm");
+  const toast = document.getElementById("contactToast");
+  const closeButton = document.getElementById("contactToastClose");
+  if (!form || !toast || !closeButton) return;
+
+  let dismissTimer;
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    toast.hidden = false;
+    clearTimeout(dismissTimer);
+    dismissTimer = setTimeout(function () {
+      toast.hidden = true;
+    }, 5000);
+  });
+
+  closeButton.addEventListener("click", function () {
+    clearTimeout(dismissTimer);
+    toast.hidden = true;
+  });
+}
+
 // ===== INIT =====
 initNavbar();
 initDestinations();
 initExplorer();
 initNavbarScroll();
+initReviews();
+initContactForm();
 
 // initPackages belum dibuat; dipanggil hanya kalau sudah ada
 if (typeof initPackages === "function") initPackages();

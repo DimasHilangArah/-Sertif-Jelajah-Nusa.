@@ -81,7 +81,7 @@
               <a class="nav-link" href="index.html#kontak">Kontak</a>
             </li>
           </ul>
-          <a href="index.html#paket" class="btn btn-orange ms-auto"
+          <a href="kustom.html" class="btn btn-orange ms-auto"
             >Langsung Booking</a
           >
         </div>
@@ -242,19 +242,19 @@
                       <legend class="form-label">Fasilitas yang diinginkan</legend>
                       <div class="kustom-checks">
                         <div class="form-check">
-                          <input class="form-check-input" type="checkbox" name="fasilitas" value="Transportasi" id="kF1" checked />
+                          <input class="form-check-input" type="checkbox" name="fasilitas" value="Transportasi" id="kF1" />
                           <label class="form-check-label" for="kF1">Transportasi</label>
                         </div>
                         <div class="form-check">
-                          <input class="form-check-input" type="checkbox" name="fasilitas" value="Penginapan" id="kF2" checked />
+                          <input class="form-check-input" type="checkbox" name="fasilitas" value="Penginapan" id="kF2" />
                           <label class="form-check-label" for="kF2">Penginapan</label>
                         </div>
                         <div class="form-check">
-                          <input class="form-check-input" type="checkbox" name="fasilitas" value="Tiket masuk" id="kF3" checked />
+                          <input class="form-check-input" type="checkbox" name="fasilitas" value="Tiket masuk" id="kF3" />
                           <label class="form-check-label" for="kF3">Tiket masuk</label>
                         </div>
                         <div class="form-check">
-                          <input class="form-check-input" type="checkbox" name="fasilitas" value="Pemandu" id="kF4" checked />
+                          <input class="form-check-input" type="checkbox" name="fasilitas" value="Pemandu" id="kF4" />
                           <label class="form-check-label" for="kF4">Pemandu</label>
                         </div>
                       </div>
@@ -282,15 +282,23 @@
 
                       <div id="kPriceBody" hidden>
                         <div class="kustom-price-row">
-                          <span>Harga per orang</span>
+                          <span>Harga dasar / orang</span>
                           <span id="kPricePer"></span>
+                        </div>
+                        <div
+                          id="kPriceFacilities"
+                          class="kustom-price-facilities"
+                        ></div>
+                        <div class="kustom-price-row is-subtotal">
+                          <span>Total / orang</span>
+                          <strong id="kPricePersonTotal"></strong>
                         </div>
                         <div class="kustom-price-row">
                           <span>Jumlah wisatawan</span>
                           <span id="kPriceQty"></span>
                         </div>
                         <div class="kustom-price-row is-total">
-                          <span>Total</span>
+                          <span>Total estimasi</span>
                           <strong id="kPriceTotal"></strong>
                         </div>
                         <p id="kPriceNote" class="kustom-price-note"></p>

@@ -5,6 +5,12 @@
 const BG_FADE_MS = 300;
 const MAX_TAMU = 20;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const FACILITY_RATES = [
+  { name: "Transportasi", rate: 0.1 },
+  { name: "Penginapan", rate: 0.1 },
+  { name: "Tiket masuk", rate: 0.03 },
+  { name: "Pemandu", rate: 0.02 },
+];
 
 // Mendukung array bernama `destinations` maupun `destinasi`
 const DEST_LIST =
@@ -37,6 +43,24 @@ function getEl(id) {
 
 function rupiah(n) {
   return "Rp" + n.toLocaleString("id-ID");
+}
+
+function facilityRateText() {
+  return FACILITY_RATES.map(function (facility) {
+    return facility.name + " " + Math.round(facility.rate * 100) + "%";
+  }).join(", ");
+}
+
+function calculateFacilityCharges(basePrice, selectedFacilities) {
+  return FACILITY_RATES.filter(function (facility) {
+    return selectedFacilities.includes(facility.name);
+  }).map(function (facility) {
+    return {
+      name: facility.name,
+      rate: facility.rate,
+      amount: Math.round(basePrice * facility.rate),
+    };
+  });
 }
 
 // Tanggal hari ini (zona waktu lokal) dalam format yyyy-mm-dd
@@ -124,15 +148,40 @@ function buildReceipt(d) {
   box.append(receiptLine());
 
   if (d.price) {
+    const facilityRows = d.facilityCharges.map(function (facility) {
+      return receiptRow(
+        facility.name + " (+" + Math.round(facility.rate * 100) + "%)",
+        "+" + rupiah(facility.amount),
+      );
+    });
+
     box.append(
+      receiptLine(),
       receiptRow("Harga / orang", rupiah(d.price.price)),
       createEl(
         "p",
         "receipt-hint",
-        "Paket standar " + d.price.label + " (" + d.price.duration + ")",
+        (d.paket === "Kustom" ? "Paket standar " : "Paket terpilih ") +
+          d.price.label +
+          " (" +
+          d.price.duration +
+          ")",
       ),
+      ...facilityRows,
+      receiptRow("Total / orang", rupiah(d.pricePerPerson), "is-subtotal"),
       receiptRow("Wisatawan", "x " + d.tamu),
-      receiptRow("TOTAL", rupiah(d.price.price * d.tamu), "is-total"),
+      receiptRow(
+        "TOTAL",
+        rupiah(d.pricePerPerson * d.tamu),
+        "is-total",
+      ),
+      createEl(
+        "p",
+        "receipt-hint",
+        "Tambahan fasilitas dihitung per orang dari harga dasar. Tarif: " +
+          facilityRateText() +
+          ". Penawaran akhir dikonfirmasi tim JelajahNusa.",
+      ),
     );
   } else {
     box.append(
@@ -506,14 +555,45 @@ function initKustom() {
     }
 
     getEl("kPricePer").textContent = rupiah(info.price);
+    const facilityCharges = calculateFacilityCharges(
+      info.price,
+      checkedFacilities(),
+    );
+    const facilityTotal = facilityCharges.reduce(function (total, facility) {
+      return total + facility.amount;
+    }, 0);
+    getEl("kPriceFacilities").replaceChildren(
+      ...facilityCharges.map(function (facility) {
+        const row = createEl("div", "kustom-price-row");
+        row.append(
+          createEl(
+            "span",
+            "",
+            facility.name +
+              " (+" +
+              Math.round(facility.rate * 100) +
+              "%)",
+          ),
+          createEl("span", "", "+" + rupiah(facility.amount)),
+        );
+        return row;
+      }),
+    );
+    getEl("kPricePersonTotal").textContent = rupiah(
+      info.price + facilityTotal,
+    );
     getEl("kPriceQty").textContent = tamuOk ? tamu + " orang" : "-";
-    getEl("kPriceTotal").textContent = tamuOk ? rupiah(info.price * tamu) : "-";
+    getEl("kPriceTotal").textContent = tamuOk
+      ? rupiah((info.price + facilityTotal) * tamu)
+      : "-";
     getEl("kPriceNote").textContent =
       (selectedPackage ? "Berdasarkan paket yang dipilih: " : "Paket standar ") +
       info.label +
       " (" +
       info.duration +
-      "). Penawaran akhir dikonfirmasi tim kami.";
+      "). Tambahan fasilitas dihitung dari harga dasar per orang: " +
+      facilityRateText() +
+      ". Penawaran akhir dikonfirmasi tim kami.";
   }
 
   // --- Validasi ---
@@ -656,6 +736,7 @@ function initKustom() {
     box.addEventListener("change", function () {
       setFacilityError("");
       renderAlert();
+      updatePrice();
     });
   });
 
@@ -729,6 +810,13 @@ function initKustom() {
     const item = selectedDestination();
     const a = f.berangkat.value;
     const b = f.pulang.value;
+    const price = priceFor(item, selectedPackage);
+    const facilityCharges = price
+      ? calculateFacilityCharges(price.price, checkedFacilities())
+      : [];
+    const facilityTotal = facilityCharges.reduce(function (total, facility) {
+      return total + facility.amount;
+    }, 0);
 
     buildReceipt({
       code: "KS-" + String(Math.floor(1000 + Math.random() * 9000)),
@@ -748,7 +836,9 @@ function initKustom() {
       tamu: Number(f.tamu.value),
       fasilitas: checkedFacilities().join(", "),
       catatan: f.catatan.value.trim(),
-      price: priceFor(item, selectedPackage),
+      price: price,
+      facilityCharges: facilityCharges,
+      pricePerPerson: price ? price.price + facilityTotal : 0,
     });
 
     getEl("kustomAlert").hidden = true;
@@ -795,14 +885,23 @@ function initKustom() {
     form.hidden = false;
   });
 
-  // --- ?destinasi=bali: langsung terpilih (berguna kalau ditautkan dari halaman lain) ---
-  const pre = new URLSearchParams(window.location.search).get("destinasi");
-  const preItem = DEST_LIST.find(function (d) {
-    return d.id === pre;
+  const params = new URLSearchParams(window.location.search);
+  const prePackageId = params.get("paket");
+  const prePackage = packages.find(function (item) {
+    return item.id === prePackageId;
   });
-  if (preItem) {
-    f.destinasi.value = preItem.id;
-    showDestination(preItem);
+
+  if (prePackage) {
+    selectPackage(prePackage);
+  } else {
+    const preDestinationId = params.get("destinasi");
+    const preDestination = DEST_LIST.find(function (item) {
+      return item.id === preDestinationId;
+    });
+    if (preDestination) {
+      f.destinasi.value = preDestination.id;
+      showDestination(preDestination);
+    }
   }
 
   updateModeButtons();
