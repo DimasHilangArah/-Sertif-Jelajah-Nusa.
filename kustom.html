@@ -33,7 +33,7 @@
   </head>
 
   <body>
-    <!-- ===== NAVBAR (sama dengan index.html, link mengarah ke index.html) ===== -->
+    <!-- ===== NAVBAR ===== -->
     <nav class="navbar navbar-expand-lg">
       <div class="container position-relative">
         <a
@@ -89,12 +89,12 @@
     </nav>
 
     <main id="kustomPage" class="kustom">
-      <!-- Foto destinasi di belakang form; diganti oleh kustom.js -->
+      <!-- ===== LATAR DESTINASI ===== -->
       <img id="kustomBg" class="kustom-bg is-changing" alt="" />
 
       <div class="container kustom-inner">
         <div class="row g-5 align-items-center">
-          <!-- Kiri: pengantar + info destinasi terpilih -->
+          <!-- ===== PENGANTAR ===== -->
           <div class="col-lg-5">
             <span class="kustom-label">Kustomasi Perjalanan</span>
             <h1 class="kustom-title">Rancang Liburanmu Sendiri</h1>
@@ -119,7 +119,7 @@
             </a>
           </div>
 
-          <!-- Kanan: form -->
+          <!-- ===== FORM PERJALANAN ===== -->
           <div class="col-lg-7">
             <div id="kustomCard" class="kustom-card">
               <form id="kustomForm" novalidate>
@@ -162,7 +162,6 @@
                   <input type="hidden" id="kPaket" name="paket" value="" />
                 </div>
 
-                <!-- Notifikasi: muncul kalau ada kolom yang belum terisi / belum valid -->
                 <div id="kustomAlert" class="alert alert-danger kustom-alert" role="alert" hidden>
                   <p class="kustom-alert-title">
                     <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
@@ -376,7 +375,7 @@
                 </div>
               </section>
 
-              <!-- Tampil setelah form valid dikirim (simulasi, tanpa backend) -->
+              <!-- ===== PERMINTAAN BERHASIL ===== -->
               <div id="kustomSuccess" class="kustom-success" hidden>
                 <div class="alert alert-success kustom-notice" role="status">
                   <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
@@ -389,7 +388,7 @@
                   </div>
                 </div>
 
-                <!-- Struk: diisi oleh kustom.js -->
+                <!-- ===== STRUK ===== -->
                 <div class="kustom-receipt-wrap print-area">
                   <div id="kReceipt" class="kustom-receipt" aria-label="Struk permintaan kustomasi"></div>
                 </div>
@@ -410,7 +409,7 @@
       </div>
     </main>
 
-    <!-- ===== SCRIPT (urutan penting: data.js dulu) ===== -->
+    <!-- ===== SCRIPT ===== -->
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"

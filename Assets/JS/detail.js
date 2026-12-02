@@ -1,8 +1,7 @@
-// ===== DESTINATION DETAIL =====
-// Reads ?id=... from the URL (example: detail.html?id=bali),
-// then fills the page from the `destinations` array (data.js).
-// Uses createEl() and createGridCard() from script.js.
+// ===== DETAIL DESTINASI =====
+// Membaca parameter ?id=... dari URL, lalu mengisi halaman dari data.js.
 
+// Memuat detail destinasi dari parameter URL dan mengisi konten halaman.
 function initDetail() {
   const id = new URLSearchParams(window.location.search).get("id");
   const item = destinations.find(function (destination) {
@@ -12,7 +11,7 @@ function initDetail() {
   const content = document.getElementById("detailContent");
   const notFound = document.getElementById("detailNotFound");
 
-  // Missing or invalid id: show an error message instead of an empty page
+  // Tampilkan pesan jika ID tidak ada atau tidak cocok dengan data.
   if (!item) {
     content.hidden = true;
     notFound.hidden = false;
@@ -43,7 +42,7 @@ function initDetail() {
   // --- Deskripsi ---
   document.getElementById("detailDesc").textContent = item.desc;
 
-  // --- Highlight (opsional) ---
+  // --- Highlight ---
   const hlWrap = document.getElementById("detailHighlightsWrap");
   const hlList = document.getElementById("detailHighlights");
 
@@ -60,7 +59,7 @@ function initDetail() {
     hlWrap.hidden = true;
   }
 
-  // --- Info singkat ---
+  // --- Informasi singkat ---
   document.getElementById("detailInfoLocation").textContent = item.location;
   document.getElementById("detailInfoCategory").textContent =
     item.category.join(", ");
@@ -71,10 +70,10 @@ function initDetail() {
     document.getElementById("detailInfoBestRow").hidden = true;
   }
 
-  // Show the package button only for destinations that have a package
+  // Tampilkan tombol paket hanya jika destinasi memiliki paket.
   document.getElementById("detailPackageBtn").hidden = !item.packageId;
 
-  // --- Similar destinations: same category, excluding itself, maximum 4 ---
+  // --- Destinasi serupa ---
   const related = destinations
     .filter(function (destination) {
       return (
@@ -85,7 +84,7 @@ function initDetail() {
       );
     })
     .sort(function (a, b) {
-      return Number(b.starred) - Number(a.starred); // populer duluan
+      return Number(b.starred) - Number(a.starred); // Dahulukan destinasi populer.
     })
     .slice(0, 4);
 

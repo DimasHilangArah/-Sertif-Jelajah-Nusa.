@@ -1,11 +1,6 @@
-// ===== DESTINATION DATA =====
-// Shared by index.html (script.js) and detail.html (detail.js),
-// so this file must be loaded before script.js.
-//
-// Optional fields (if empty, their section is automatically hidden on the detail page):
-//   highlights    : short list of highlights
-//   bestTime      : best time to visit (general estimate)
-//   packageId     : travel package id for this destination (used by the Packages section)
+// ===== DATA DESTINASI =====
+// Dipakai bersama oleh script.js dan detail.js, jadi muat sebelum kedua script tersebut.
+// Field opsional: highlights, bestTime, dan packageId.
 const destinations = [
   {
     id: "bali",
@@ -269,9 +264,8 @@ const destinations = [
   },
 ];
 
-// ===== TRAVEL PACKAGE DATA =====
-// destinationId refers to an id in the `destinations` array, so the photo and
-// destination name are reused instead of duplicated. starred marks favorites.
+// ===== DATA PAKET PERJALANAN =====
+// destinationId menghubungkan paket dengan destinasi; starred menandai favorit.
 const packages = [
   {
     id: "bali-escape",

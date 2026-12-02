@@ -1,4 +1,5 @@
 // ===== HELPER =====
+// Membuat elemen HTML dan mengisi class serta teks jika diberikan.
 function createEl(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -7,6 +8,7 @@ function createEl(tag, className, text) {
 }
 
 // ===== NAVBAR =====
+// Menandai tautan navbar sesuai section yang sedang terlihat.
 function initNavbar() {
   const links = document.querySelectorAll(".navbar .nav-link");
   const sections = document.querySelectorAll("section[id]");
@@ -36,6 +38,7 @@ function initNavbar() {
   });
 }
 
+// Mengubah tampilan navbar saat menu dibuka atau halaman digulir.
 function initNavbarScroll() {
   const navbar = document.querySelector(".navbar");
   if (!navbar) return;
@@ -50,6 +53,7 @@ function initNavbarScroll() {
     });
   }
 
+  // Memperbarui status navbar berdasarkan posisi scroll.
   function update() {
     navbar.classList.toggle("scrolled", window.scrollY > 60);
   }
@@ -58,8 +62,9 @@ function initNavbarScroll() {
   update();
 }
 
-// ===== DESTINATIONS: SHOWCASE (popular destinations slider) =====
+// ===== SLIDER DESTINASI POPULER =====
 
+// Menyiapkan slider destinasi populer beserta tombol navigasinya.
 function initDestinations() {
   const items = destinations.filter(function (item) {
     return item.starred;
@@ -85,12 +90,14 @@ function initDestinations() {
   let activeIndex = 0;
   let fadeTimer;
 
+  // Menyesuaikan deskripsi destinasi dengan ukuran layar.
   function fillDescription(item) {
     descEl.textContent = mobileQuery.matches
       ? item.shortDesc || item.desc
       : item.desc;
   }
 
+  // Mengisi informasi dan gambar untuk destinasi yang aktif.
   function fillInfo() {
     const item = items[activeIndex];
     const detailLink = document.getElementById("destDetailLink");
@@ -106,6 +113,7 @@ function initDestinations() {
     counterEl.textContent = activeIndex + 1 + " / " + total;
   }
 
+  // Mengaktifkan atau menonaktifkan efek transisi slider.
   function setFading(isFading) {
     showcaseEl.classList.toggle("is-changing", isFading);
     bgEl.classList.toggle("is-changing", isFading);
@@ -113,6 +121,7 @@ function initDestinations() {
     if (headingEl) headingEl.classList.toggle("is-changing", isFading);
   }
 
+  // Berpindah ke item slider berikutnya atau sebelumnya.
   function goTo(index) {
     activeIndex = (index + total) % total;
 
@@ -136,16 +145,17 @@ function initDestinations() {
     goTo(activeIndex + 1);
   });
 
-  // Disable the arrows when only one destination is available
+  // Nonaktifkan tombol navigasi jika hanya ada satu destinasi.
   prevBtn.disabled = total <= 1;
   nextBtn.disabled = total <= 1;
 
   fillInfo();
 }
 
-// ===== DESTINATIONS: EXPLORER (grid + filter + search) =====
+// ===== PENJELAJAH DESTINASI =====
 const state = { category: "all", query: "" };
 
+// Membuat kartu destinasi untuk grid penjelajah.
 function createGridCard(item) {
   const col = createEl("div", "col-6 col-md-4 col-xl-3");
   const card = createEl("article", "card dest-item h-100");
@@ -158,7 +168,7 @@ function createGridCard(item) {
   img.loading = "lazy";
   imgWrap.append(img);
 
-  // Star at the top center of the photo (only for starred destinations)
+  // Tampilkan tanda populer pada foto destinasi pilihan.
   if (item.starred) {
     const star = createEl("i", "fa-solid fa-star dest-item-star");
     star.setAttribute("role", "img");
@@ -185,7 +195,7 @@ function createGridCard(item) {
   return col;
 }
 
-// Category and search are checked together
+// Memeriksa kecocokan destinasi dengan filter kategori dan pencarian.
 function matchesFilter(item) {
   const q = state.query.trim().toLowerCase();
   const categories = item.category.map(function (c) {
@@ -216,14 +226,15 @@ const GROUPS = {
   packageOther: { wrap: "packageOtherWrap", grid: "packageOtherGrid" },
 };
 
+// Memulai ulang animasi kartu dengan jeda sesuai urutan.
 function playAnim(el, index) {
   el.style.setProperty("--i", Math.min(index, 8));
   el.classList.remove("dest-anim");
-  void el.offsetWidth; // paksa reflow supaya animasi mulai ulang
+  void el.offsetWidth; // Paksa reflow agar animasi dimulai ulang.
   el.classList.add("dest-anim");
 }
 
-// true = the entire group is expanded
+// Menyimpan status apakah setiap grup kartu sedang diperluas.
 const expanded = {
   popular: false,
   other: false,
@@ -232,13 +243,14 @@ const expanded = {
   packageOther: false,
 };
 
+// Mengatur jumlah kartu yang terlihat dan status tombol perluasan.
 function updateRows(key, animate) {
   const wrap = document.getElementById(GROUPS[key].wrap);
   const cols = Array.from(document.getElementById(GROUPS[key].grid).children);
   const toggle = wrap.querySelector(".dest-toggle");
   if (cols.length === 0) return;
 
-  // Show everything first so the first row can be measured
+  // Tampilkan semua kartu sementara untuk mengukur jumlah kolom pada baris pertama.
   cols.forEach(function (col) {
     col.hidden = false;
   });
@@ -258,19 +270,20 @@ function updateRows(key, animate) {
       col.hidden = i >= perRow;
     });
   } else if (hasMore && animate) {
-    // Newly expanded: cards outside the first row appear in sequence
+    // Tampilkan kartu di luar baris pertama secara berurutan saat grup diperluas.
     cols.slice(perRow).forEach(function (col, i) {
       playAnim(col, i);
     });
   }
 }
 
+// Merender satu grup kartu destinasi dan memperbarui tata letaknya.
 function renderGroup(key, list, animate) {
   const wrap = document.getElementById(GROUPS[key].wrap);
   const grid = document.getElementById(GROUPS[key].grid);
   const cols = list.map(createGridCard);
 
-  wrap.hidden = list.length === 0; // Must run before measurement
+  wrap.hidden = list.length === 0; // Terapkan visibilitas sebelum mengukur tata letak.
   grid.replaceChildren(...cols);
 
   if (animate) {
@@ -281,6 +294,7 @@ function renderGroup(key, list, animate) {
   updateRows(key);
 }
 
+// Menyaring destinasi lalu membaginya ke grup populer dan lainnya.
 function renderExplorer(animate) {
   const results = destinations.filter(matchesFilter);
   const isFiltered = state.category !== "all" || state.query.trim() !== "";
@@ -301,6 +315,7 @@ function renderExplorer(animate) {
   document.getElementById("destEmpty").hidden = results.length > 0;
 }1
 
+// Menghubungkan kontrol filter, pencarian, modal, dan resize halaman.
 function initExplorer() {
   const resultsEl = document.getElementById("destResults");
   if (!resultsEl) return;
@@ -330,7 +345,7 @@ function initExplorer() {
     renderExplorer();
   });
 
-  // One listener for all "Lihat Detail" buttons in the grid
+  // Gunakan satu listener untuk tombol detail dan perluasan di seluruh grid.
   resultsEl.addEventListener("click", function (e) {
     const toggle = e.target.closest(".dest-toggle");
     if (toggle) {
@@ -356,11 +371,7 @@ function initExplorer() {
   renderExplorer();
 }
 
-// ===== PACKAGES (kartu tiket + filter + search) =====
-// Tempel DI BAWAH kode explorer (setelah updateRows/playAnim/GROUPS/expanded),
-// di atas bagian "// ===== INIT =====".
-// Memakai: createEl, GROUPS, expanded, playAnim, updateRows (script.js)
-// dan array `packages` + `destinations` (data.js).
+// ===== PACKAGES =====
 
 const PACKAGE_GROUP_KEYS = [
   "packageRecommended",
@@ -371,18 +382,19 @@ const PACKAGE_GROUP_KEYS = [
 const pkgState = { category: "semua", query: "" };
 let recommendedPackageIds = new Set();
 
+// Memformat angka sebagai nominal rupiah.
 function formatRupiah(n) {
   return "Rp" + n.toLocaleString("id-ID");
 }
 
+// Mengambil data destinasi yang terhubung dengan paket.
 function packageDest(item) {
   return destinations.find(function (d) {
     return d.id === item.destinationId;
   });
 }
 
-// Barcode dibuat dari seed (id paket): bentuknya acak tapi SELALU sama
-// untuk paket yang sama, jadi setiap tiket punya barcode sendiri.
+// Membuat barcode SVG yang konsisten untuk setiap identitas paket.
 function createBarcode(seed) {
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(NS, "svg");
@@ -392,6 +404,7 @@ function createBarcode(seed) {
 
   let n = 0;
   for (const ch of seed) n = (n * 31 + ch.charCodeAt(0)) >>> 0;
+  // Menghasilkan nilai berikutnya untuk menentukan lebar batang barcode.
   function next() {
     n = (n * 1664525 + 1013904223) >>> 0;
     return n >>> 16;
@@ -399,8 +412,8 @@ function createBarcode(seed) {
 
   let x = 0;
   while (x < 110) {
-    const w = 1 + (next() % 4); // lebar batang 1-4
-    const gap = 1 + (next() % 3); // jarak antar batang 1-3
+    const w = 1 + (next() % 4); // Lebar batang: 1-4.
+    const gap = 1 + (next() % 3); // Jarak batang: 1-3.
 
     const bar = document.createElementNS(NS, "rect");
     bar.setAttribute("x", x);
@@ -415,6 +428,7 @@ function createBarcode(seed) {
   return svg;
 }
 
+// Membuat kartu tiket untuk satu paket perjalanan.
 function createPackageCard(item) {
   const dest = packageDest(item);
 
@@ -422,7 +436,7 @@ function createPackageCard(item) {
   const ticket = createEl("article", "ticket w-100");
   const body = createEl("div", "ticket-body");
 
-  // --- Foto (diambil dari data destinasi) ---
+  // --- Foto destinasi ---
   const photo = createEl("div", "ticket-photo");
   const img = createEl("img");
   img.src = dest.image;
@@ -430,7 +444,7 @@ function createPackageCard(item) {
   img.loading = "lazy";
   photo.append(img);
 
-  // --- Info utama ---
+  // --- Informasi paket ---
   const main = createEl("div", "ticket-main");
 
   const place = createEl("p", "ticket-dest");
@@ -458,9 +472,9 @@ function createPackageCard(item) {
     meta,
   );
 
-  // --- Stub (bagian sobek): barcode + tombol ---
+  // --- Bagian sobek ---
   const stub = createEl("div", "ticket-stub");
-  // nomor tiket mengikuti urutan di array, bukan hasil filter
+  // Nomor tiket mengikuti urutan paket dalam data.
   const code = "JN-" + String(packages.indexOf(item) + 1).padStart(4, "0");
 
   const btn = createEl("button", "btn btn-orange w-100", "Detail Paket");
@@ -476,7 +490,7 @@ function createPackageCard(item) {
   return col;
 }
 
-// Kategori paket = kategori destinasinya
+// Memeriksa paket berdasarkan kategori destinasi dan kata pencarian.
 function matchesPackage(item) {
   const dest = packageDest(item);
   const categories = dest.category.map(function (c) {
@@ -497,6 +511,7 @@ function matchesPackage(item) {
   return byCategory && byQuery;
 }
 
+// Menyaring paket lalu menampilkannya ke grup yang sesuai.
 function renderPackages(animate) {
   const results = packages.filter(matchesPackage);
   const isFiltered =
@@ -519,6 +534,7 @@ function renderPackages(animate) {
   document.getElementById("packageEmpty").hidden = results.length > 0;
 }
 
+// Merender satu grup paket dan menata ulang baris kartu.
 function renderPackageGroup(key, list, animate) {
   const wrap = document.getElementById(GROUPS[key].wrap);
   const grid = document.getElementById(GROUPS[key].grid);
@@ -536,6 +552,7 @@ function renderPackageGroup(key, list, animate) {
   updateRows(key);
 }
 
+// Memilih hingga tiga paket rekomendasi secara acak.
 function chooseRecommendedPackages() {
   const shuffled = packages.slice();
 
@@ -551,6 +568,7 @@ function chooseRecommendedPackages() {
   );
 }
 
+// Memperbarui status aktif dan panel dari tab detail paket.
 function activatePackageDetailTab(activeTab) {
   const tabs = Array.from(
     document.querySelectorAll("#packageDetailTabs [data-package-tab]"),
@@ -565,6 +583,7 @@ function activatePackageDetailTab(activeTab) {
   });
 }
 
+// Mengisi modal dengan informasi paket dan destinasi.
 function renderPackageDetail(item) {
   const dest = packageDest(item);
   if (!dest) return;
@@ -600,6 +619,7 @@ function renderPackageDetail(item) {
   );
 }
 
+// Menghubungkan filter, pencarian, modal detail, dan tab paket.
 function initPackages() {
   const resultsEl = document.getElementById("packageResults");
   if (!resultsEl) return;
@@ -682,7 +702,7 @@ function initPackages() {
     });
   }
 
-  // Jumlah tiket per baris berubah saat layar diubah ukurannya
+  // Tata ulang jumlah kartu per baris saat ukuran layar berubah.
   let resizeTimer;
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);
@@ -696,6 +716,7 @@ function initPackages() {
   renderPackages();
 }
 
+// Mengatur tampilan ulasan agar sesuai dengan lebar layar.
 function initReviews() {
   const section = document.getElementById("gallery");
   const button = document.getElementById("reviewsToggle");
@@ -703,6 +724,7 @@ function initReviews() {
 
   const responsiveQuery = window.matchMedia("(max-width: 1199px)");
 
+  // Menampilkan atau menyembunyikan kontrol ulasan untuk layar kecil.
   function setResponsiveState(isResponsive) {
     section.classList.toggle("reviews-collapsed", isResponsive);
     section.classList.remove("reviews-expanded");
@@ -726,6 +748,7 @@ function initReviews() {
   setResponsiveState(responsiveQuery.matches);
 }
 
+// Menangani simulasi pengiriman formulir kontak dan notifikasinya.
 function initContactForm() {
   const form = document.getElementById("contactForm");
   const toast = document.getElementById("contactToast");
@@ -757,5 +780,5 @@ initNavbarScroll();
 initReviews();
 initContactForm();
 
-// initPackages belum dibuat; dipanggil hanya kalau sudah ada
+// Memulai paket; fungsi akan berhenti jika halaman tidak memiliki elemennya.
 if (typeof initPackages === "function") initPackages();

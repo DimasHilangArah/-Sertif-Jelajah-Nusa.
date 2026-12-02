@@ -1,7 +1,4 @@
-/* ==========================================================
-   HALAMAN KUSTOMASI PERJALANAN (kustom.html)
-   Dimuat SETELAH style.css, jadi variabel :root ikut terpakai.
-   ========================================================== */
+/* ===== HALAMAN KUSTOMASI ===== */
 
 .kustom {
   position: relative;
@@ -11,7 +8,6 @@
   padding: 130px 0 80px;
   overflow: hidden;
   color: var(--white);
-  /* tampilan awal (belum ada destinasi dipilih): hijau + gradasi kuning tipis */
   background:
     linear-gradient(
       135deg,
@@ -22,7 +18,6 @@
     var(--green);
 }
 
-/* Foto destinasi di belakang form */
 .kustom-bg {
   position: absolute;
   inset: 0;
@@ -37,7 +32,6 @@
   opacity: 0;
 }
 
-/* Lapisan gelap supaya teks dan kartu tetap terbaca di atas foto */
 .kustom::before {
   content: "";
   position: absolute;
@@ -439,15 +433,12 @@
   }
 }
 
-/* Ikon error bawaan Bootstrap menimpa ikon kalender pada input tanggal */
 .kustom-card input[type="date"].form-control.is-invalid {
   background-image: none;
   padding-right: 14px;
 }
 
-/* ==========================================================
-   VALIDASI, ESTIMASI BIAYA, DAN STRUK
-   ========================================================== */
+/* ===== VALIDASI, ESTIMASI BIAYA, DAN STRUK ===== */
 
 /* ----- Notifikasi validasi ----- */
 .kustom-alert {
@@ -593,7 +584,6 @@
   font-size: 0.82rem;
   line-height: 1.5;
 
-  /* Tepi bawah bergerigi seperti struk kertas */
   -webkit-mask:
     linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat,
     conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg)

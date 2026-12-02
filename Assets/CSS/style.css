@@ -136,7 +136,6 @@ body {
   transition: max-width var(--dur-mid) ease;
 }
 
-/* Tablet dan mobile: setelah di-scroll, navbar diberi latar hijau */
 @media (max-width: 991px) {
   .navbar.scrolled,
   .navbar.menu-open {
@@ -171,7 +170,6 @@ body {
     flex-wrap: nowrap;
   }
 
-  /* Gradasi setengah oval (awalnya tersembunyi) */
   .navbar::after {
     content: "";
     position: absolute;
@@ -1295,7 +1293,6 @@ body {
 .packages {
   padding: 100px 0;
   color: var(--white);
-  /* hijau + gradasi kuning tipis dari pojok kiri atas ke kanan bawah */
   background:
     linear-gradient(
       135deg,
@@ -1343,9 +1340,6 @@ body {
 }
 
 /* ===== TOOLBAR (filter + search + tombol kustomasi) ===== */
-/* .dest-tools, .dest-filters, .dest-group, .dest-toggle dipakai bareng explorer.
-   Tombol filter paket pakai class .pkg-filter supaya tidak bentrok dengan
-   filter explorer. */
 .pkg-filter {
   padding: 8px 20px;
   border: 1px solid rgba(255, 255, 255, 0.35);
@@ -1365,7 +1359,6 @@ body {
   color: var(--orange-dark);
 }
 
-/* aktif = oranye (kalau hijau, tombolnya menyatu dengan background) */
 .pkg-filter.active {
   background: var(--orange);
   border-color: var(--orange);
@@ -1380,7 +1373,7 @@ body {
 }
 
 .dest-tools-end .form-control {
-  width: 200px; /* ukuran dasar eksplisit, supaya tidak melebar seukuran input bawaan */
+  width: 200px;
   flex: 1 1 200px;
   min-width: 0;
 }
@@ -1396,7 +1389,6 @@ body {
   margin-right: 6px;
 }
 
-/* "Lihat Semuanya" versi background gelap */
 .packages .dest-toggle {
   border-color: rgba(255, 255, 255, 0.6);
   color: var(--white);
@@ -1737,16 +1729,14 @@ body {
 
 /* ===== KARTU TIKET (vertikal) ===== */
 .ticket {
-  --paper: #fff7e8; /* krem kertas tiket */
-  --stub: 170px; /* tinggi bagian sobek (barcode + tombol) */
-  --notch: 13px; /* jari-jari lekukan di garis sobek */
-  --y: calc(100% - var(--stub) + 1.5px); /* posisi garis sobek dari atas */
+  --paper: #fff7e8;
+  --stub: 170px;
+  --notch: 13px;
+  --y: calc(100% - var(--stub) + 1.5px);
 
   max-width: 380px;
   height: 100%;
   margin-inline: auto;
-  /* drop-shadow dipakai (bukan box-shadow) supaya bayangan ikut
-     mengikuti bentuk tiket yang sudah di-mask */
   filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.3));
   transition:
     translate var(--dur) ease,
@@ -1766,9 +1756,6 @@ body {
   background: var(--paper);
   color: var(--ink-2);
 
-  /* Dua lubang setengah lingkaran di kiri dan kanan garis sobek.
-     Dua layer penuh digabung dengan intersect, jadi kedua lubang
-     tetap terpotong dan tidak ada garis sambungan di tengah. */
   -webkit-mask:
     radial-gradient(circle var(--notch) at 0 var(--y), #0000 98%, #000),
     radial-gradient(circle var(--notch) at 100% var(--y), #0000 98%, #000);
@@ -1835,7 +1822,7 @@ body {
 .ticket-meta {
   display: grid;
   gap: 6px;
-  margin-top: auto; /* selalu menempel di dasar, sejajar antar tiket */
+  margin-top: auto;
 }
 
 .ticket-meta > div {
@@ -1958,8 +1945,30 @@ body {
 }
 
 @media (min-width: 1200px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 24px;
+    padding: 110px 0 calc(var(--arc-about) + 40px);
+  }
+
+  .hero .container {
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-bar {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    margin: 0 auto;
+  }
+
   .dest-panel {
-    position: static; /* supaya nav bisa nempel ke section, bukan ke panel */
+    position: static;
   }
 
   .dest-cards {
@@ -1972,7 +1981,7 @@ body {
   .dest-nav {
     position: absolute;
     left: 50%;
-    bottom: 48px; /* jarak dari bawah section, ubah sesuai selera */
+    bottom: 48px;
     z-index: 2;
     margin-top: 0;
     transform: translateX(-50%);

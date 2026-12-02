@@ -37,20 +37,24 @@ const HARGA_DASAR = {
   ubud: { price: 2150000, duration: "3 Hari 2 Malam" },
 };
 
+// Mengambil elemen halaman berdasarkan ID.
 function getEl(id) {
   return document.getElementById(id);
 }
 
+// Memformat angka sebagai nominal rupiah.
 function rupiah(n) {
   return "Rp" + n.toLocaleString("id-ID");
 }
 
+// Menyusun keterangan persentase biaya fasilitas.
 function facilityRateText() {
   return FACILITY_RATES.map(function (facility) {
     return facility.name + " " + Math.round(facility.rate * 100) + "%";
   }).join(", ");
 }
 
+// Menghitung biaya tambahan untuk fasilitas yang dipilih.
 function calculateFacilityCharges(basePrice, selectedFacilities) {
   return FACILITY_RATES.filter(function (facility) {
     return selectedFacilities.includes(facility.name);
@@ -63,13 +67,14 @@ function calculateFacilityCharges(basePrice, selectedFacilities) {
   });
 }
 
-// Tanggal hari ini (zona waktu lokal) dalam format yyyy-mm-dd
+// Menghasilkan tanggal lokal dalam format yang diterima input tanggal.
 function todayISO() {
   const d = new Date();
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
   return d.toISOString().slice(0, 10);
 }
 
+// Mengubah tanggal ISO menjadi format tanggal Indonesia.
 function formatTanggal(iso) {
   return new Date(iso + "T00:00:00").toLocaleDateString("id-ID", {
     day: "numeric",
@@ -78,6 +83,7 @@ function formatTanggal(iso) {
   });
 }
 
+// Menghitung durasi perjalanan dari tanggal berangkat dan pulang.
 function durationText(fromISO, toISO) {
   const nights = Math.round(
     (new Date(toISO + "T00:00:00") - new Date(fromISO + "T00:00:00")) /
@@ -86,7 +92,7 @@ function durationText(fromISO, toISO) {
   return nights > 0 ? nights + 1 + " Hari " + nights + " Malam" : "1 Hari";
 }
 
-// Harga per orang untuk paket yang dipilih, atau harga standar destinasi.
+// Menentukan harga paket terpilih atau harga standar destinasi.
 function priceFor(item, selectedPackage) {
   const pkg =
     selectedPackage ||
@@ -108,6 +114,7 @@ function priceFor(item, selectedPackage) {
 }
 
 // ----- Struk -----
+// Membuat satu baris label dan nilai pada struk.
 function receiptRow(label, value, extra) {
   const row = createEl("div", "receipt-row" + (extra ? " " + extra : ""));
   row.append(
@@ -117,10 +124,12 @@ function receiptRow(label, value, extra) {
   return row;
 }
 
+// Membuat garis pemisah antarbagian struk.
 function receiptLine() {
   return createEl("div", "receipt-line");
 }
 
+// Mengisi struk dengan data permintaan dan rincian estimasi harga.
 function buildReceipt(d) {
   const box = getEl("kReceipt");
   box.replaceChildren();
@@ -212,6 +221,7 @@ function buildReceipt(d) {
   );
 }
 
+// Menyiapkan form kustomasi, pilihan paket, validasi, dan interaksi halaman.
 function initKustom() {
   const form = getEl("kustomForm");
   if (!form) return;
@@ -260,12 +270,14 @@ function initKustom() {
     f.destinasi.append(opt);
   });
 
+  // Mengambil destinasi yang sedang dipilih pada form.
   function selectedDestination() {
     return DEST_LIST.find(function (d) {
       return d.id === f.destinasi.value;
     });
   }
 
+  // Mengambil destinasi terkait paket atau memberi error jika tidak ditemukan.
   function packageDestination(item) {
     const destination = DEST_LIST.find(function (d) {
       return d.id === item.destinationId;
@@ -276,6 +288,7 @@ function initKustom() {
     return destination;
   }
 
+  // Menyamakan tampilan tombol dengan mode perjalanan yang aktif.
   function updateModeButtons() {
     const packageMode = selectedPackage !== null || !packagePicker.hidden;
     const customButton = getEl("kModeCustom");
@@ -289,6 +302,7 @@ function initKustom() {
     packageButton.setAttribute("aria-pressed", String(packageMode));
   }
 
+  // Membuat tombol filter kategori untuk pemilih paket.
   function renderPackageCategories() {
     const categories = Array.from(
       new Set(
@@ -324,6 +338,7 @@ function initKustom() {
     );
   }
 
+  // Menampilkan hasil pencarian paket dengan pagination.
   function renderPackageOptions() {
     const query = packagePickerState.query.trim().toLowerCase();
     const results = packages.filter(function (item) {
@@ -392,6 +407,7 @@ function initKustom() {
     getEl("kPackageNext").disabled = packagePickerState.page === pageCount;
   }
 
+  // Membuka pemilih paket dan memperbarui isinya.
   function openPackagePicker() {
     packagePicker.hidden = false;
     renderPackageCategories();
@@ -399,11 +415,13 @@ function initKustom() {
     updateModeButtons();
   }
 
+  // Menutup pemilih paket dan memperbarui status tombol mode.
   function closePackagePicker() {
     packagePicker.hidden = true;
     updateModeButtons();
   }
 
+  // Mengisi form dengan paket terpilih dan memperbarui estimasinya.
   function selectPackage(item) {
     const destination = packageDestination(item);
     selectedPackage = item;
@@ -429,6 +447,7 @@ function initKustom() {
     closePackagePicker();
   }
 
+  // Menghapus paket terpilih dan mengaktifkan kembali mode kustom.
   function selectCustomMode() {
     if (selectedPackage) {
       detachedPackageDuration = selectedPackage.duration;
@@ -447,6 +466,7 @@ function initKustom() {
   // --- Background foto mengikuti destinasi yang dipilih ---
   let fadeTimer;
 
+  // Memperbarui foto dan ringkasan berdasarkan destinasi terpilih.
   function showDestination(item) {
     clearTimeout(fadeTimer);
     bg.onload = null;
@@ -479,6 +499,7 @@ function initKustom() {
   f.berangkat.min = today;
   f.pulang.min = today;
 
+  // Mengambil jumlah malam dari durasi paket.
   function packageNightCount(item) {
     const match = item.duration.match(/(\d+)\s*Hari(?:\s*(\d+)\s*Malam)?/i);
     if (!match) {
@@ -489,6 +510,7 @@ function initKustom() {
       : Number(match[2]);
   }
 
+  // Mengatur tanggal pulang berdasarkan durasi paket.
   function setPackageReturnDate() {
     if (!selectedPackage || !f.berangkat.value) return;
 
@@ -502,6 +524,7 @@ function initKustom() {
     f.pulang.min = f.berangkat.value;
   }
 
+  // Memperbarui teks durasi perjalanan yang ditampilkan.
   function updateDuration() {
     if (selectedPackage) {
       getEl("kDurasiRow").hidden = false;
@@ -524,6 +547,7 @@ function initKustom() {
   }
 
   // --- Estimasi biaya: harga destinasi x jumlah wisatawan ---
+  // Memvalidasi jumlah wisatawan dan menghasilkan pesan kesalahan.
   function tamuMessage() {
     const raw = f.tamu.value.trim();
     const n = Number(raw);
@@ -534,6 +558,7 @@ function initKustom() {
     return "";
   }
 
+  // Menghitung dan menampilkan estimasi biaya perjalanan.
   function updatePrice() {
     const item = selectedDestination();
     const info = item ? priceFor(item, selectedPackage) : null;
@@ -597,11 +622,13 @@ function initKustom() {
   }
 
   // --- Validasi ---
+  // Menampilkan atau menghapus status error pada satu field.
   function setError(field, message) {
     field.classList.toggle("is-invalid", message !== "");
     getEl(field.id + "Error").textContent = message;
   }
 
+  // Mengambil daftar fasilitas yang dicentang.
   function checkedFacilities() {
     return Array.from(
       form.querySelectorAll('input[name="fasilitas"]:checked'),
@@ -610,18 +637,20 @@ function initKustom() {
     });
   }
 
+  // Menampilkan atau menghapus status error pada fasilitas.
   function setFacilityError(message) {
     const el = getEl("kFasilitasError");
     el.textContent = message;
     el.classList.toggle("d-block", message !== "");
   }
 
-  // Notifikasi ringkasan di atas form: daftar kolom yang masih bermasalah
+  // Menampilkan ringkasan validasi dan tautan ke field bermasalah.
   function renderAlert() {
     const alertBox = getEl("kustomAlert");
     const list = getEl("kAlertList");
     list.replaceChildren();
 
+    // Menambahkan satu kesalahan ke ringkasan beserta tautan ke field.
     function addItem(label, message, target) {
       const li = createEl("li");
       const link = createEl("button", "kustom-alert-link", label);
@@ -652,9 +681,11 @@ function initKustom() {
     link._target.focus({ preventScroll: true });
   });
 
+  // Memeriksa input dan menentukan apakah form dapat dikirim.
   function validateForm() {
     const invalid = [];
 
+    // Memperbarui status field dan menyimpan field yang tidak valid.
     function check(field, message) {
       setError(field, message);
       if (message !== "") invalid.push(field);
@@ -806,6 +837,7 @@ function initKustom() {
   });
 
   // --- Kirim (simulasi) ---
+  // Membuat struk dan menampilkan konfirmasi setelah validasi berhasil.
   function showSuccess() {
     const item = selectedDestination();
     const a = f.berangkat.value;
